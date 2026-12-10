@@ -1,1 +1,728 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miku Nakano Bot — Panel Web</title>
+  <style>
+    :root {
+      --bg-grad-1: #eef4ff;
+      --bg-grad-2: #fdf2f8;
+      --bg-grad-3: #e0f2fe;
+      --surface: #ffffff;
+      --surface-2: #f4f7fb;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-2: #7c3aed;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --pink-soft: rgba(236, 72, 153, 0.14);
+      --border: #e2e8f0;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      --banner-bg: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    }
+
+    [data-theme="dark"] {
+      --bg-grad-1: #0b1120;
+      --bg-grad-2: #17152b;
+      --bg-grad-3: #0f172a;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --pink-soft: rgba(244, 114, 182, 0.15);
+      --border: #273549;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+      --banner-bg: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, var(--bg-grad-3), transparent 55%),
+        radial-gradient(circle at top right, var(--bg-grad-2), transparent 55%),
+        linear-gradient(180deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 100%);
+      color: var(--text);
+      padding-bottom: 88px;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--surface) 84%, transparent);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .brand-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 4px 12px var(--accent-soft);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section.active {
+      display: flex;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .badge.pink {
+      background: var(--pink-soft);
+      color: #db2777;
+    }
+
+    [data-theme="dark"] .badge.pink {
+      color: #f472b6;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    p.lead {
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.5;
+    }
+
+    .user-strip {
+      margin-top: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .user-strip strong {
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    .user-strip span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .btn-row {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 8px 18px var(--accent-soft);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-tiktok {
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .banner-box {
+      border-radius: 18px;
+      min-height: 190px;
+      background: var(--banner-bg);
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner-footer {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .banner-footer span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .plan-card {
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 18px;
+      padding: 16px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+      position: relative;
+    }
+
+    .plan-card.selected {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface));
+      transform: translateY(-2px);
+    }
+
+    .plan-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .plan-price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .plan-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.92rem;
+    }
+
+    .code-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px dashed var(--accent);
+      font-size: 0.9rem;
+    }
+
+    .code-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .cmd-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .cmd-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .cmd-item code {
+      display: block;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .cmd-item span {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px;
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 74px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-avatar">MN</div>
+        <span>Miku Nakano</span>
+      </div>
+      <div class="top-actions">
+        <button class="pill-btn" id="loginBtn" type="button">Iniciar sesión</button>
+        <button class="pill-btn" id="themeBtn" type="button">Tema</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SECCIÓN INICIO -->
+    <section id="tab-inicio" class="section active">
+      <div class="card">
+        <div class="badge">PANEL DEL BOT • EN VIVO</div>
+        <h1>Miku Nakano Bot</h1>
+        <p class="lead">
+          Vincula tu número en segundos, administra tus sesiones y consulta utilidades, IA, stickers y multimedia para WhatsApp. Admin: <strong>Amane</strong>.
+        </p>
+
+        <div class="user-strip">
+          <div>
+            <strong id="userName">Hola, Invitado</strong>
+            <span id="userStatus">Inicia sesión para guardar tu perfil, plan y vinculaciones.</span>
+          </div>
+          <button class="pill-btn" id="accountBtn" type="button">Cuenta</button>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-primary" type="button" onclick="openTab('vincular')">Vincular WhatsApp →</button>
+          <button class="btn-secondary" type="button" onclick="openTab('comandos')">Ver comandos</button>
+          <a class="btn-tiktok" href="https://www.tiktok.com/@Amane_nakano" target="_blank" rel="noopener noreferrer">
+            TikTok @Amane_nakano
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="botBanner" class="banner-box">
+          <span id="bannerText">Miku Nakano Bot | Vista Previa del Panel</span>
+        </div>
+        <div class="banner-footer">
+          <span>Panel oficial de Miku Nakano Bot</span>
+          <button class="pill-btn" id="changeImgBtn" type="button">Cambiar URL de imagen</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="badge pink">PLANES DE ACCESO</div>
+        <h2>Elige tu plan</h2>
+        <p class="lead">Selecciona un plan para previsualizar o preparar tu vinculación en el panel.</p>
+
+        <div class="plans-grid">
+          <div class="plan-card selected" data-plan="Gratis" onclick="selectPlan(this, 'Gratis')">
+            <div class="plan-top">
+              <strong>Estándar</strong>
+              <span class="badge" style="margin:0;">Gratis</span>
+            </div>
+            <div class="plan-price">$0 MXN</div>
+            <ul class="plan-list">
+              <li>• Comandos esenciales y stickers</li>
+              <li>• Uso diario moderado</li>
+              <li>• Acceso rápido desde el panel</li>
+            </ul>
+          </div>
+
+          <div class="plan-card" data-plan="VIP / Aportación" onclick="selectPlan(this, 'VIP / Aportación')">
+            <div class="plan-top">
+              <strong>VIP Comunidad</strong>
+              <span class="badge pink" style="margin:0;">Aportación</span>
+            </div>
+            <div class="plan-price">Apoyo / VIP</div>
+            <ul class="plan-list">
+              <li>• Mayor límite de consultas</li>
+              <li>• Prioridad en herramientas multimedia</li>
+              <li>• Apoyo directo al proyecto de Amane</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="badge">INFORMACIÓN</div>
+        <h2>¡Hola, estimada comunidad!</h2>
+        <p class="lead">
+          Bienvenidos al panel web de <strong>Miku Nakano Bot</strong>. Desde aquí puedes preparar tu código de vinculación de 8 dígitos, revisar comandos útiles, enviar ideas y visitar el canal oficial en TikTok (<strong>@Amane_nakano</strong>).
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN VINCULAR -->
+    <section id="tab-vincular" class="section">
+      <div class="card">
+        <div class="badge">VINCULACIÓN WHATSAPP</div>
+        <h2>Generar código de vinculación</h2>
+        <p class="lead">
+          Ingresa tu número con código de país (ejemplo: <code>+526311720667</code>) y el plan seleccionado: <strong id="selectedPlanLabel">Gratis</strong>.
+        </p>
+
+        <div class="field">
+          <label for="phoneInput">Número de WhatsApp</label>
+          <input id="phoneInput" type="tel" placeholder="+526311720667" value="+526311720667" />
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-primary" id="genCodeBtn" type="button">Generar código de 8 dígitos</button>
+        </div>
+
+        <div class="code-box" id="codeBox">
+          <span>Código generado para vinculación:</span>
+          <div class="code-value" id="pairCode">A8K4-92M1</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN COMANDOS -->
+    <section id="tab-comandos" class="section">
+      <div class="card">
+        <div class="badge">COMANDOS DISPONIBLES</div>
+        <h2>Utilidades de Miku Nakano Bot</h2>
+        <p class="lead">Comandos principales para stickers, consultas y funciones rápidas.</p>
+
+        <div class="cmd-list">
+          <div class="cmd-item">
+            <code>.menu</code>
+            <span>Muestra todas las categorías y comandos del bot.</span>
+          </div>
+          <div class="cmd-item">
+            <code>.s / .sticker</code>
+            <span>Convierte imagen o video corto en sticker.</span>
+          </div>
+          <div class="cmd-item">
+            <code>.ia &lt;texto&gt;</code>
+            <span>Responde preguntas, ideas y resúmenes rápidos.</span>
+          </div>
+          <div class="cmd-item">
+            <code>.play &lt;canción&gt;</code>
+            <span>Busca y prepara contenido multimedia.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN IDEAS -->
+    <section id="tab-ideas" class="section">
+      <div class="card">
+        <div class="badge pink">SUGERENCIAS Y COMUNIDAD</div>
+        <h2>Enviar una idea para el bot</h2>
+        <p class="lead">Cuéntale a Amane qué comando o mejora te gustaría ver en Miku Nakano Bot.</p>
+
+        <div class="field">
+          <label for="ideaInput">Tu sugerencia</label>
+          <textarea id="ideaInput" rows="4" placeholder="Ej. Agregar comando de frases o mejorar stickers..."></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-primary" id="sendIdeaBtn" type="button">Guardar sugerencia</button>
+          <a class="btn-tiktok" href="https://www.tiktok.com/@Amane_nakano" target="_blank" rel="noopener noreferrer">
+            Ir a @Amane_nakano
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button class="nav-btn active" data-tab="inicio" type="button" onclick="openTab('inicio')">Inicio</button>
+    <button class="nav-btn" data-tab="vincular" type="button" onclick="openTab('vincular')">Vincular</button>
+    <button class="nav-btn" data-tab="comandos" type="button" onclick="openTab('comandos')">Comandos</button>
+    <button class="nav-btn" data-tab="ideas" type="button" onclick="openTab('ideas')">Ideas</button>
+  </nav>
+
+  <div class="toast" id="toast">Listo</div>
+
+  <script>
+    const htmlEl = document.documentElement;
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function openTab(tabName) {
+      document.querySelectorAll(".section").forEach((sec) => sec.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach((btn) => btn.classList.remove("active"));
+      const target = document.getElementById("tab-" + tabName);
+      if (target) target.classList.add("active");
+      const navBtn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
+      if (navBtn) navBtn.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      htmlEl.setAttribute("data-theme", next);
+      showToast(next === "dark" ? "Tema oscuro activado" : "Tema claro activado");
+    });
+
+    function handleSession() {
+      const current = prompt("Escribe tu nombre o apodo para tu sesión:", "");
+      if (current && current.trim()) {
+        document.getElementById("userName").textContent = "Hola, " + current.trim();
+        document.getElementById("userStatus").textContent = "Sesión activa en este navegador.";
+        document.getElementById("loginBtn").textContent = current.trim();
+        showToast("Sesión actualizada");
+      }
+    }
+
+    document.getElementById("loginBtn").addEventListener("click", handleSession);
+    document.getElementById("accountBtn").addEventListener("click", handleSession);
+
+    document.getElementById("changeImgBtn").addEventListener("click", () => {
+      const url = prompt("Pega la URL de la imagen para el banner (o deja vacío para restaurar):", "");
+      const banner = document.getElementById("botBanner");
+      const label = document.getElementById("bannerText");
+      if (url && url.trim()) {
+        banner.style.backgroundImage = `linear-gradient(rgba(15,23,42,0.35), rgba(15,23,42,0.55)), url("${url.trim()}")`;
+        label.textContent = "";
+        showToast("Imagen del banner actualizada");
+      } else {
+        banner.style.backgroundImage = "";
+        label.textContent = "Miku Nakano Bot | Vista Previa del Panel";
+        showToast("Banner restaurado");
+      }
+    });
+
+    function selectPlan(cardEl, planName) {
+      document.querySelectorAll(".plan-card").forEach((c) => c.classList.remove("selected"));
+      cardEl.classList.add("selected");
+      document.getElementById("selectedPlanLabel").textContent = planName;
+      showToast("Plan seleccionado: " + planName);
+    }
+
+    document.getElementById("genCodeBtn").addEventListener("click", () => {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let part1 = "";
+      let part2 = "";
+      for (let i = 0; i < 4; i++) {
+        part1 += chars[Math.floor(Math.random() * chars.length)];
+        part2 += chars[Math.floor(Math.random() * chars.length)];
+      }
+      document.getElementById("pairCode").textContent = `${part1}-${part2}`;
+      showToast("Código de 8 dígitos generado");
+    });
+
+    document.getElementById("sendIdeaBtn").addEventListener("click", () => {
+      const idea = document.getElementById("ideaInput").value.trim();
+      if (!idea) {
+        showToast("Escribe una idea primero");
+        return;
+      }
+      document.getElementById("ideaInput").value = "";
+      showToast("Sugerencia registrada en el panel");
+    });
+  </script>
+</body>
+</html>
 
