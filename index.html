@@ -3,40 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Miku Nakano Bot — Panel Web (Beta / En desarrollo)</title>
+  <title>Miku Nakano Bot · Panel Web</title>
   <style>
     :root {
-      --bg-grad-1: #eef4ff;
-      --bg-grad-2: #fdf2f8;
-      --bg-grad-3: #e0f2fe;
+      --bg-1: #eef4ff;
+      --bg-2: #fdf2f8;
       --surface: #ffffff;
       --surface-2: #f4f7fb;
       --text: #0f172a;
       --muted: #64748b;
       --accent: #2563eb;
       --accent-2: #7c3aed;
-      --accent-soft: rgba(37, 99, 235, 0.12);
-      --pink-soft: rgba(236, 72, 153, 0.14);
       --border: #e2e8f0;
       --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
-      --banner-bg: linear-gradient(135deg, #1e293b 0%, #334155 100%);
     }
 
     [data-theme="dark"] {
-      --bg-grad-1: #0b1120;
-      --bg-grad-2: #17152b;
-      --bg-grad-3: #0f172a;
+      --bg-1: #0b1120;
+      --bg-2: #17152b;
       --surface: #111827;
       --surface-2: #1e293b;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #60a5fa;
       --accent-2: #a78bfa;
-      --accent-soft: rgba(96, 165, 250, 0.15);
-      --pink-soft: rgba(244, 114, 182, 0.16);
       --border: #263244;
       --shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
-      --banner-bg: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
     }
 
     * {
@@ -50,26 +42,23 @@
       color: var(--text);
       min-height: 100vh;
       background:
-        radial-gradient(circle at 12% 10%, var(--bg-grad-1), transparent 45%),
-        radial-gradient(circle at 88% 18%, var(--bg-grad-2), transparent 45%),
-        radial-gradient(circle at 50% 95%, var(--bg-grad-3), transparent 55%),
+        radial-gradient(circle at 12% 10%, var(--bg-1), transparent 45%),
+        radial-gradient(circle at 88% 18%, var(--bg-2), transparent 45%),
         var(--surface-2);
-      padding-bottom: 88px;
-      transition: background 0.25s ease, color 0.25s ease;
+      padding-bottom: 84px;
     }
 
     .topbar {
       position: sticky;
       top: 0;
       z-index: 20;
-      backdrop-filter: blur(12px);
-      background: color-mix(in srgb, var(--surface) 84%, transparent);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
     }
 
     .brand {
@@ -80,45 +69,35 @@
       font-size: 1rem;
     }
 
-    .avatar {
+    .logo-badge {
       width: 34px;
       height: 34px;
       border-radius: 999px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
       display: grid;
       place-items: center;
+      color: #fff;
       font-size: 0.85rem;
-      font-weight: 800;
-      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
     }
 
     .top-actions {
       display: flex;
-      align-items: center;
       gap: 8px;
     }
 
-    button, a.btn {
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      border-radius: 12px;
+    .btn {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      padding: 9px 14px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
-      transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-
-    button:active, a.btn:active {
-      transform: scale(0.98);
     }
 
     .btn-primary {
@@ -127,18 +106,11 @@
       border: none;
     }
 
-    .btn-dark {
-      background: #0f172a;
-      color: #fff;
-      border-color: #1e293b;
-    }
-
     .container {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 18px 16px;
-      display: flex;
-      flex-direction: column;
+      max-width: 780px;
+      margin: 18px auto;
+      padding: 0 14px;
+      display: grid;
       gap: 16px;
     }
 
@@ -150,186 +122,110 @@
       box-shadow: var(--shadow);
     }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .status-pill {
+      display: inline-block;
       font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
-      background: var(--accent-soft);
+      background: rgba(37, 99, 235, 0.12);
       color: var(--accent);
-      margin-bottom: 12px;
-    }
-
-    .badge.pink {
-      background: var(--pink-soft);
-      color: #db2777;
-    }
-
-    [data-theme="dark"] .badge.pink {
-      color: #f472b6;
-    }
-
-    h1 {
-      font-size: 1.65rem;
-      line-height: 1.2;
       margin-bottom: 10px;
     }
 
-    h2 {
-      font-size: 1.25rem;
-      line-height: 1.25;
+    h1 {
+      font-size: 1.7rem;
       margin-bottom: 8px;
     }
 
-    p.lead {
+    .desc {
       color: var(--muted);
-      line-height: 1.55;
-      font-size: 0.96rem;
+      line-height: 1.5;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
     }
 
-    .user-box {
-      margin-top: 16px;
+    .guest-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      margin-bottom: 16px;
     }
 
-    .cta-row {
-      margin-top: 16px;
+    .guest-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .guest-sub {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    .action-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
     }
 
-    .banner {
-      height: 190px;
-      border-radius: 16px;
-      background: linear-gradient(rgba(15, 23, 42, 0.35), rgba(15, 23, 42, 0.55)), url('./b99283015d617570ad096745ab12cf08.jpg'), var(--banner-bg);
+    /* Banner limpio solo con la imagen de fondo, sin textos encima */
+    .miku-banner {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 220px;
+      border-radius: 18px;
+      background-image: url("./b99283015d617570ad096745ab12cf08.jpg");
       background-size: cover;
       background-position: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 18px;
-      color: #fff;
-      font-weight: 700;
-      font-size: 1.05rem;
-      margin-bottom: 14px;
+      background-repeat: no-repeat;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
     }
 
     .banner-footer {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.85rem;
+      flex-wrap: wrap;
     }
 
     .plans-grid {
-      margin-top: 14px;
       display: grid;
-      grid-template-columns: 1fr;
       gap: 12px;
+      margin-top: 12px;
     }
 
-    @media (min-width: 600px) {
-      .plans-grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .plan-card {
-      border: 1.5px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
+    .plan-item {
+      border: 1px solid var(--border);
       background: var(--surface-2);
-      cursor: pointer;
-      transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      border-radius: 16px;
+      padding: 14px;
     }
 
-    .plan-card:hover {
-      transform: translateY(-2px);
+    .plan-name {
+      font-weight: 700;
+      margin-bottom: 4px;
     }
 
-    .plan-card.selected {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-      background: var(--surface);
-    }
-
-    .plan-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .plan-price {
-      font-size: 1.25rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
-
-    .plan-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    .plan-detail {
       color: var(--muted);
       font-size: 0.88rem;
+      line-height: 1.45;
     }
 
-    .code-box {
-      margin-top: 14px;
-      padding: 16px;
-      border-radius: 16px;
-      background: var(--surface-2);
-      border: 1px dashed var(--border);
-      text-align: center;
-    }
-
-    .code-value {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      margin: 8px 0;
-    }
-
-    input, textarea {
-      width: 100%;
-      font-family: inherit;
-      font-size: 0.94rem;
-      color: var(--text);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-top: 10px;
-    }
-
-    .section {
+    .section-view {
       display: none;
     }
 
-    .section.active {
-      display: flex;
-      flex-direction: column;
+    .section-view.active {
+      display: grid;
       gap: 16px;
     }
 
@@ -339,98 +235,84 @@
       left: 0;
       right: 0;
       z-index: 20;
-      backdrop-filter: blur(12px);
-      background: color-mix(in srgb, var(--surface) 90%, transparent);
+      background: var(--surface);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 6px 8px;
+      padding: 8px 6px;
     }
 
     .nav-btn {
       border: none;
       background: transparent;
-      border-radius: 12px;
-      padding: 8px 4px;
-      font-size: 0.78rem;
       color: var(--muted);
-      flex-direction: column;
-      gap: 3px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-radius: 10px;
+      cursor: pointer;
     }
 
     .nav-btn.active {
       color: var(--accent);
-      background: var(--accent-soft);
+      background: rgba(37, 99, 235, 0.1);
     }
 
     .toast {
       position: fixed;
-      bottom: 76px;
+      bottom: 74px;
       left: 50%;
-      transform: translateX(-50%) translateY(20px);
+      transform: translateX(-50%);
       background: #0f172a;
       color: #fff;
-      padding: 10px 16px;
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 600;
+      font-size: 0.84rem;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
+      transition: opacity 0.2s ease;
       z-index: 30;
-      white-space: nowrap;
     }
 
     .toast.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <div class="avatar">MN</div>
-      <span>Miku Nakano · Beta</span>
+      <span class="logo-badge">MN</span>
+      <span>Miku Nakano</span>
     </div>
     <div class="top-actions">
-      <button id="loginBtn" type="button">Iniciar sesión</button>
-      <button id="themeBtn" type="button">Tema</button>
+      <button class="btn" id="loginBtn" type="button">Iniciar sesión</button>
+      <button class="btn" id="themeBtn" type="button">Tema</button>
     </div>
   </header>
 
   <main class="container">
-    <section id="tab-inicio" class="section active">
+    <section class="section-view active" id="view-inicio">
       <div class="card">
-        <div class="badge">BETA • EN DESARROLLO</div>
+        <span class="status-pill">Beta · En desarrollo</span>
         <h1>Miku Nakano Bot</h1>
-        <p class="lead">
-          Panel web en estado <strong>beta / en desarrollo</strong>: vincula tu número, administra tus sesiones y consulta utilidades, IA, stickers y multimedia para WhatsApp. Admin: <strong>Amane</strong>.
+        <p class="desc">
+          Panel web para vincular tu número, administrar tus sesiones y consultar utilidades, IA, stickers y multimedia para WhatsApp. Admin: Amane.
         </p>
-
-        <div class="user-box">
-          <div>
-            <strong id="userName">Hola, Invitado</strong>
-            <div id="userStatus" style="color: var(--muted); font-size: 0.86rem; margin-top: 2px;">
-              Versión beta en desarrollo · Sin tarjeta requerida al iniciar.
-            </div>
-          </div>
-          <button id="accountBtn" type="button">Cuenta</button>
+        <div class="guest-box">
+          <div class="guest-title">Hola, Invitado</div>
+          <div class="guest-sub">Versión beta en desarrollo · Sin tarjeta requerida al iniciar.</div>
+          <button class="btn" id="accountBtn" type="button">Cuenta</button>
         </div>
-
-        <div class="cta-row">
-          <button class="btn-primary" type="button" onclick="openTab('vincular')">Vincular WhatsApp →</button>
-          <button type="button" onclick="openTab('comandos')">Ver comandos</button>
-          <a class="btn btn-dark" href="https://www.tiktok.com/@Amane_nakano" target="_blank" rel="noopener noreferrer">
-            TikTok @Amane_nakano
-          </a>
+        <div class="action-row">
+          <button class="btn btn-primary" id="linkBtn" type="button">Vincular WhatsApp →</button>
+          <button class="btn" id="commandsBtn" type="button">Ver comandos</button>
+          <a class="btn" href="https://www.tiktok.com/@amane_nakano" target="_blank" rel="noopener noreferrer">TikTok @Amane_nakano</a>
         </div>
       </div>
 
       <div class="card">
-        <div id="botBanner" class="banner">
-          <span id="bannerText">Miku Nakano Bot · Beta / En desarrollo</span>
-        </div>
+        <div class="miku-banner" role="img" aria-label="Imagen de Miku Nakano"></div>
         <div class="banner-footer">
           <span>Vista previa del panel · En desarrollo</span>
           <span>Controlado por Amane</span>
@@ -438,179 +320,116 @@
       </div>
 
       <div class="card">
-        <div class="badge pink">PLANES DE ACCESO • BETA</div>
+        <span class="status-pill">Planes de acceso · Beta</span>
         <h2>Elige tu plan</h2>
-        <p class="lead">
-          El <strong>VIP Comunidad</strong> incluye <strong>2 meses gratis</strong> sin poner tarjeta ni datos de pago al activar. Al terminar los 2 meses, el acceso VIP se pausa hasta que se realice el pago (ahí se solicita tarjeta o método de pago).
-        </p>
-
         <div class="plans-grid">
-          <div class="plan-card" data-plan="Estándar Gratis" onclick="selectPlan(this, 'Estándar Gratis')">
-            <div class="plan-top">
-              <strong>Estándar</strong>
-              <span class="badge" style="margin:0;">GRATIS</span>
-            </div>
-            <div class="plan-price">$0 MXN</div>
-            <ul class="plan-list">
-              <li>• Comandos esenciales y stickers</li>
-              <li>• Uso diario moderado</li>
-              <li>• Sin tarjeta requerida</li>
-            </ul>
+          <div class="plan-item">
+            <div class="plan-name">Prueba VIP gratuita · 2 meses</div>
+            <div class="plan-detail">Acceso sin tarjeta requerida durante la beta. Al cumplirse los 2 meses, el servicio se suspende automáticamente si no se renueva.</div>
           </div>
-
-          <div class="plan-card selected" data-plan="VIP Comunidad (2 meses gratis)" onclick="selectPlan(this, 'VIP Comunidad (2 meses gratis)')">
-            <div class="plan-top">
-              <strong>VIP Comunidad</strong>
-              <span class="badge pink" style="margin:0;">2 MESES GRATIS</span>
-            </div>
-            <div class="plan-price">2 meses gratis</div>
-            <ul class="plan-list">
-              <li>• 2 meses gratis sin poner tarjeta ni nada</li>
-              <li>• Al vencer los 2 meses, se pausa VIP hasta pagar</li>
-              <li>• Solo al acabarse los 2 meses se pide tarjeta para continuar</li>
-              <li>• Mayor límite de consultas y prioridad multimedia</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="badge">INFORMACIÓN • EN DESARROLLO</div>
-        <h2>¡Hola, estimada comunidad!</h2>
-        <p class="lead">
-          Esta web y el sistema multiusuario de <strong>Miku Nakano Bot</strong> están en <strong>beta / en desarrollo</strong>. Durante los <strong>2 meses gratis</strong> del VIP no necesitas poner tarjeta ni ningún dato de pago; solo cuando se cumplan los 2 meses se detendrá el VIP hasta que se pague y se ingrese tarjeta. Visita <strong>@Amane_nakano</strong> en TikTok para avances.
-        </p>
-      </div>
-    </section>
-
-    <section id="tab-vincular" class="section">
-      <div class="card">
-        <div class="badge">VINCULACIÓN • BETA</div>
-        <h2>Vincular número de WhatsApp</h2>
-        <p class="lead">
-          Plan seleccionado: <strong id="selectedPlanLabel">VIP Comunidad (2 meses gratis)</strong>. No se pide tarjeta durante los 2 meses gratis; al terminar, el VIP se desactiva hasta pagar.
-        </p>
-        <input id="phoneInput" type="tel" placeholder="Número con código de país (ej. +52 631 000 0000)" />
-        <div class="cta-row">
-          <button id="genCodeBtn" class="btn-primary" type="button">Generar código de vinculación</button>
-        </div>
-        <div class="code-box">
-          <div style="color: var(--muted); font-size: 0.84rem;">Código de muestra (en desarrollo)</div>
-          <div id="pairCode" class="code-value">----·----</div>
-          <div style="color: var(--muted); font-size: 0.8rem;">
-            La vinculación multiusuario real se conecta desde el backend del bot.
+          <div class="plan-item">
+            <div class="plan-name">Sesiones multiusuario</div>
+            <div class="plan-detail">Preparado para gestionar sesiones independientes, estado de cuenta y control de vencimiento desde el backend.</div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="tab-comandos" class="section">
+    <section class="section-view" id="view-vincular">
       <div class="card">
-        <div class="badge">COMANDOS • BETA</div>
-        <h2>Comandos principales</h2>
-        <p class="lead" style="margin-bottom: 12px;">
-          Lista preliminar mientras se completa la fase en desarrollo:
-        </p>
-        <ul class="plan-list" style="gap: 10px;">
-          <li>• <strong>.menu</strong> — Muestra el menú interactivo del bot</li>
-          <li>• <strong>.s / .sticker</strong> — Crea stickers desde imagen o video corto</li>
-          <li>• <strong>.ia</strong> — Consultas rápidas con inteligencia artificial</li>
-          <li>• <strong>.vip</strong> — Revisa el estado de tus 2 meses gratis VIP</li>
-        </ul>
+        <span class="status-pill">Sesiones WhatsApp</span>
+        <h2>Vincular número</h2>
+        <p class="desc">Conecta tu sesión de WhatsApp al panel de Miku Nakano Bot para administrar comandos y estado de prueba.</p>
+        <div class="guest-box">
+          <div class="guest-title">Estado actual: Pendiente de backend</div>
+          <div class="guest-sub">La interfaz está lista para conectar el código QR o código de vinculación con tu servidor multiusuario.</div>
+        </div>
       </div>
     </section>
 
-    <section id="tab-ideas" class="section">
+    <section class="section-view" id="view-comandos">
       <div class="card">
-        <div class="badge pink">SUGERENCIAS • BETA</div>
-        <h2>Enviar idea para la beta</h2>
-        <p class="lead">
-          Cuéntale a <strong>Amane</strong> qué función o comando te gustaría ver mientras el proyecto sigue en desarrollo.
-        </p>
-        <textarea id="ideaInput" rows="3" placeholder="Escribe tu sugerencia aquí..."></textarea>
-        <div class="cta-row">
-          <button id="sendIdeaBtn" class="btn-primary" type="button">Registrar sugerencia</button>
+        <span class="status-pill">Catálogo</span>
+        <h2>Comandos disponibles</h2>
+        <div class="plans-grid">
+          <div class="plan-item">
+            <div class="plan-name">IA y utilidades</div>
+            <div class="plan-detail">Respuestas asistidas, consultas rápidas y herramientas para chats y grupos.</div>
+          </div>
+          <div class="plan-item">
+            <div class="plan-name">Stickers y multimedia</div>
+            <div class="plan-detail">Creación de stickers y descarga/gestión multimedia en WhatsApp.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-view" id="view-ideas">
+      <div class="card">
+        <span class="status-pill">Roadmap</span>
+        <h2>Próximas funciones</h2>
+        <div class="plans-grid">
+          <div class="plan-item">
+            <div class="plan-name">Control automático de 2 meses</div>
+            <div class="plan-detail">Registro de fecha de inicio por usuario y suspensión automática al terminar el periodo gratuito.</div>
+          </div>
+          <div class="plan-item">
+            <div class="plan-name">Panel multiusuario</div>
+            <div class="plan-detail">Cuentas individuales con aislamiento de sesión y administración centralizada por Amane.</div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="inicio" type="button" onclick="openTab('inicio')">Inicio</button>
-    <button class="nav-btn" data-tab="vincular" type="button" onclick="openTab('vincular')">Vincular</button>
-    <button class="nav-btn" data-tab="comandos" type="button" onclick="openTab('comandos')">Comandos</button>
-    <button class="nav-btn" data-tab="ideas" type="button" onclick="openTab('ideas')">Ideas</button>
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button class="nav-btn active" data-target="view-inicio" type="button">Inicio</button>
+    <button class="nav-btn" data-target="view-vincular" type="button">Vincular</button>
+    <button class="nav-btn" data-target="view-comandos" type="button">Comandos</button>
+    <button class="nav-btn" data-target="view-ideas" type="button">Ideas</button>
   </nav>
 
-  <div id="toast" class="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const htmlEl = document.documentElement;
     const toastEl = document.getElementById("toast");
+    let toastTimer;
 
-    function showToast(msg) {
-      toastEl.textContent = msg;
+    function showToast(message) {
+      toastEl.textContent = message;
       toastEl.classList.add("show");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
     }
 
-    function openTab(tabName) {
-      document.querySelectorAll(".section").forEach((sec) => sec.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach((btn) => btn.classList.remove("active"));
-      const target = document.getElementById("tab-" + tabName);
-      const navBtn = document.querySelector(`.nav-btn[data-tab="${tabName}"]`);
-      if (target) target.classList.add("active");
-      if (navBtn) navBtn.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    document.getElementById("themeBtn").addEventListener("click", () => {
-      const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      htmlEl.setAttribute("data-theme", next);
+    const themeBtn = document.getElementById("themeBtn");
+    themeBtn.addEventListener("click", () => {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
       showToast(next === "dark" ? "Tema oscuro activado" : "Tema claro activado");
     });
 
-    function handleSession() {
-      const current = prompt("Escribe tu nombre o apodo para tu sesión beta:", "");
-      if (current && current.trim()) {
-        document.getElementById("userName").textContent = "Hola, " + current.trim();
-        document.getElementById("userStatus").textContent = "Sesión beta activa · Sin tarjeta requerida en los 2 meses gratis.";
-        document.getElementById("loginBtn").textContent = current.trim();
-        showToast("Sesión actualizada");
-      }
+    const navButtons = document.querySelectorAll(".nav-btn");
+    const views = document.querySelectorAll(".section-view");
+
+    function openView(targetId) {
+      views.forEach((v) => v.classList.toggle("active", v.id === targetId));
+      navButtons.forEach((b) => b.classList.toggle("active", b.dataset.target === targetId));
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    document.getElementById("loginBtn").addEventListener("click", handleSession);
-    document.getElementById("accountBtn").addEventListener("click", handleSession);
-
-    function selectPlan(cardEl, planName) {
-      document.querySelectorAll(".plan-card").forEach((c) => c.classList.remove("selected"));
-      cardEl.classList.add("selected");
-      document.getElementById("selectedPlanLabel").textContent = planName;
-      showToast("Plan seleccionado: " + planName);
-    }
-
-    document.getElementById("genCodeBtn").addEventListener("click", () => {
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      let part1 = "";
-      let part2 = "";
-      for (let i = 0; i < 4; i++) {
-        part1 += chars[Math.floor(Math.random() * chars.length)];
-        part2 += chars[Math.floor(Math.random() * chars.length)];
-      }
-      document.getElementById("pairCode").textContent = `${part1}-${part2}`;
-      showToast("Código de 8 dígitos generado");
+    navButtons.forEach((btn) => {
+      btn.addEventListener("click", () => openView(btn.dataset.target));
     });
 
-    document.getElementById("sendIdeaBtn").addEventListener("click", () => {
-      const idea = document.getElementById("ideaInput").value.trim();
-      if (!idea) {
-        showToast("Escribe una idea primero");
-        return;
-      }
-      document.getElementById("ideaInput").value = "";
-      showToast("Sugerencia registrada en el panel beta");
+    document.getElementById("linkBtn").addEventListener("click", () => openView("view-vincular"));
+    document.getElementById("commandsBtn").addEventListener("click", () => openView("view-comandos"));
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      showToast("Inicio de sesión listo para conectar al backend");
+    });
+    document.getElementById("accountBtn").addEventListener("click", () => {
+      showToast("Modo invitado · Prueba VIP de 2 meses sin tarjeta");
     });
   </script>
 </body>
