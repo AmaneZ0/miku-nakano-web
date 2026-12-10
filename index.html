@@ -272,15 +272,27 @@
       display: flex;
     }
 
-    .url-input {
-      flex: 1 1 200px;
-      min-width: 0;
-      padding: 9px 12px;
+    .url-input,
+    .idea-textarea {
+      width: 100%;
+      padding: 10px 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 0.88rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .url-input {
+      flex: 1 1 200px;
+      min-width: 0;
+    }
+
+    .idea-textarea {
+      min-height: 92px;
+      resize: vertical;
+      margin-bottom: 10px;
     }
 
     .plans-grid {
@@ -302,8 +314,16 @@
       transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.12s ease;
     }
 
+    .plan-card--static {
+      cursor: default;
+    }
+
     .plan-card:active {
       transform: scale(0.99);
+    }
+
+    .plan-card--static:active {
+      transform: none;
     }
 
     .plan-card--vip {
@@ -335,6 +355,17 @@
     .plan-title {
       font-weight: 800;
       font-size: 1.04rem;
+    }
+
+    .cmd-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--pink-pill-text);
     }
 
     .plan-pill {
@@ -375,6 +406,21 @@
       color: var(--muted);
       font-size: 0.9rem;
       line-height: 1.6;
+    }
+
+    .ideas-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .idea-item {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      line-height: 1.45;
     }
 
     .section-view {
@@ -547,15 +593,40 @@
     <section class="section-view" id="view-comandos">
       <div class="card">
         <span class="status-pill">Catálogo</span>
-        <h2>Comandos disponibles</h2>
+        <h2>Comandos de Miku Nakano Bot</h2>
+        <p class="desc">Categorías base del bot para WhatsApp (puedes ajustar los prefijos o nombres exactos de tus módulos cuando quieras).</p>
+
         <div class="plans-grid">
-          <div class="plan-card">
-            <div class="plan-title">IA y utilidades</div>
-            <p class="desc" style="margin-top:6px;margin-bottom:0;">Respuestas asistidas, consultas rápidas y herramientas para chats y grupos.</p>
+          <div class="plan-card plan-card--static">
+            <div class="plan-head">
+              <span class="plan-title">Inteligencia Artificial</span>
+              <span class="cmd-code">IA / Chat</span>
+            </div>
+            <p class="desc" style="margin-top:6px;margin-bottom:0;">Respuestas asistidas, resolución de dudas y generación de texto en chats privados o grupos.</p>
           </div>
-          <div class="plan-card">
-            <div class="plan-title">Stickers y multimedia</div>
-            <p class="desc" style="margin-top:6px;margin-bottom:0;">Creación de stickers y descarga/gestión multimedia en WhatsApp.</p>
+
+          <div class="plan-card plan-card--static">
+            <div class="plan-head">
+              <span class="plan-title">Stickers y multimedia</span>
+              <span class="cmd-code">Sticker / Media</span>
+            </div>
+            <p class="desc" style="margin-top:6px;margin-bottom:0;">Conversión de imágenes o videos cortos a stickers y manejo de contenido multimedia.</p>
+          </div>
+
+          <div class="plan-card plan-card--static">
+            <div class="plan-head">
+              <span class="plan-title">Utilidades y herramientas</span>
+              <span class="cmd-code">Tools / Info</span>
+            </div>
+            <p class="desc" style="margin-top:6px;margin-bottom:0;">Consultas rápidas, ayuda del panel y funciones de apoyo diario para los usuarios.</p>
+          </div>
+
+          <div class="plan-card plan-card--static">
+            <div class="plan-head">
+              <span class="plan-title">Administración y sesiones</span>
+              <span class="cmd-code">Panel / Sesión</span>
+            </div>
+            <p class="desc" style="margin-top:6px;margin-bottom:0;">Control de vinculación, estado de prueba de 2 meses y administración por Amane.</p>
           </div>
         </div>
       </div>
@@ -563,18 +634,21 @@
 
     <section class="section-view" id="view-ideas">
       <div class="card">
-        <span class="status-pill">Roadmap</span>
-        <h2>Próximas funciones</h2>
-        <div class="plans-grid">
-          <div class="plan-card">
-            <div class="plan-title">Control automático de 2 meses</div>
-            <p class="desc" style="margin-top:6px;margin-bottom:0;">Registro de fecha de inicio por usuario y suspensión automática al terminar el periodo gratuito.</p>
-          </div>
-          <div class="plan-card">
-            <div class="plan-title">Panel multiusuario</div>
-            <p class="desc" style="margin-top:6px;margin-bottom:0;">Cuentas individuales con aislamiento de sesión y administración centralizada por Amane.</p>
-          </div>
-        </div>
+        <span class="status-pill">Beta · Sugerencias</span>
+        <h2>Aportar ideas para la beta</h2>
+        <p class="desc">Escribe en texto qué función, comando o mejora te gustaría ver en el desarrollo de Miku Nakano Bot.</p>
+
+        <form id="ideaForm">
+          <textarea
+            id="ideaInput"
+            class="idea-textarea"
+            placeholder="Escribe aquí tu idea o sugerencia para la beta..."
+            aria-label="Escribe aquí tu idea o sugerencia para la beta"
+          ></textarea>
+          <button class="btn btn-primary" type="submit">Enviar idea</button>
+        </form>
+
+        <div class="ideas-list" id="ideasList"></div>
       </div>
     </section>
   </main>
@@ -678,6 +752,54 @@
           showToast("Seleccionaste: " + selected);
         });
       });
+
+      var ideaForm = document.getElementById("ideaForm");
+      var ideaInput = document.getElementById("ideaInput");
+      var ideasList = document.getElementById("ideasList");
+      var storageKey = "miku_beta_ideas_v1";
+
+      function loadIdeas() {
+        if (!ideasList) return;
+        ideasList.innerHTML = "";
+        var saved = [];
+        try {
+          saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        } catch (e) {
+          saved = [];
+        }
+        saved.forEach(function (text) {
+          var div = document.createElement("div");
+          div.className = "idea-item";
+          div.textContent = text;
+          ideasList.appendChild(div);
+        });
+      }
+
+      if (ideaForm && ideaInput) {
+        ideaForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var text = ideaInput.value.trim();
+          if (!text) {
+            showToast("Escribe una idea antes de enviar");
+            return;
+          }
+          var saved = [];
+          try {
+            saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+          } catch (err) {
+            saved = [];
+          }
+          saved.unshift(text);
+          try {
+            localStorage.setItem(storageKey, JSON.stringify(saved));
+          } catch (err2) {}
+          ideaInput.value = "";
+          loadIdeas();
+          showToast("Idea agregada para la beta");
+        });
+      }
+
+      loadIdeas();
 
       var navButtons = document.querySelectorAll(".nav-btn");
       var views = document.querySelectorAll(".section-view");
