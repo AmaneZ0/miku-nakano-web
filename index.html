@@ -433,7 +433,7 @@
         </div>
         <div class="banner-footer">
           <span>Vista previa del panel · En desarrollo</span>
-          <button id="changeImgBtn" type="button">Cambiar URL de imagen</button>
+          <span>Controlado por Amane</span>
         </div>
       </div>
 
@@ -583,21 +583,6 @@
 
     document.getElementById("loginBtn").addEventListener("click", handleSession);
     document.getElementById("accountBtn").addEventListener("click", handleSession);
-
-    document.getElementById("changeImgBtn").addEventListener("click", () => {
-      const url = prompt("Pega la URL de la imagen para el banner (o deja vacío para restaurar):", "");
-      const banner = document.getElementById("botBanner");
-      const label = document.getElementById("bannerText");
-      if (url && url.trim()) {
-        banner.style.backgroundImage = `linear-gradient(rgba(15,23,42,0.35), rgba(15,23,42,0.55)), url('${url.trim()}')`;
-        label.textContent = "";
-        showToast("Imagen del banner actualizada");
-      } else {
-        banner.style.backgroundImage = "";
-        label.textContent = "Miku Nakano Bot · Beta / En desarrollo";
-        showToast("Banner restaurado");
-      }
-    });
 
     function selectPlan(cardEl, planName) {
       document.querySelectorAll(".plan-card").forEach((c) => c.classList.remove("selected"));
