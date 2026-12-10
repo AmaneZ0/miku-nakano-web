@@ -75,21 +75,37 @@
     }
 
     .logo-wrap {
+      position: relative;
       width: 40px;
       height: 40px;
       border-radius: 999px;
       overflow: hidden;
       display: grid;
       place-items: center;
-      background: #e0f2fe;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       border: 2px solid var(--accent-border);
       flex-shrink: 0;
     }
 
-    .logo-svg {
+    .logo-img {
       width: 100%;
       height: 100%;
+      object-fit: cover;
       display: block;
+    }
+
+    .logo-img.hidden {
+      display: none;
+    }
+
+    .logo-fallback {
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .logo-fallback.hidden {
+      display: none;
     }
 
     .top-actions {
@@ -191,16 +207,12 @@
     }
 
     .quick-pair-box {
-      display: none;
+      display: block;
       margin-top: 14px;
       padding: 16px;
       border-radius: 18px;
       background: var(--surface-2);
       border: 1.5px solid var(--accent-border);
-    }
-
-    .quick-pair-box.open {
-      display: block;
     }
 
     .phone-row {
@@ -213,7 +225,8 @@
     .url-input,
     .idea-textarea,
     .phone-input,
-    .code-select {
+    .code-select,
+    .modal-input {
       padding: 10px 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -506,6 +519,36 @@
       background: var(--accent-soft);
     }
 
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-input {
+      width: 100%;
+      margin-bottom: 12px;
+    }
+
     .toast {
       position: fixed;
       bottom: 74px;
@@ -519,7 +562,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease;
-      z-index: 30;
+      z-index: 50;
     }
 
     .toast.show {
@@ -531,38 +574,13 @@
   <header class="topbar">
     <div class="brand">
       <div class="logo-wrap" title="Miku Nakano">
-        <svg class="logo-svg" viewBox="0 0 80 80" role="img" aria-label="Miku Nakano">
-          <defs>
-            <linearGradient id="mikuHair" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#8d5846" />
-              <stop offset="100%" stop-color="#5c362a" />
-            </linearGradient>
-            <linearGradient id="mikuHeadset" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#38bdf8" />
-              <stop offset="100%" stop-color="#1d4ed8" />
-            </linearGradient>
-          </defs>
-          <rect width="80" height="80" fill="#e0f2fe" />
-          <path d="M16 32 C14 50, 16 66, 20 76 L60 76 C64 66, 66 50, 64 32 C62 14, 18 14, 16 32 Z" fill="url(#mikuHair)" />
-          <path d="M24 58 L56 58 L62 80 L18 80 Z" fill="#1e3a8a" />
-          <path d="M34 58 L46 58 L43 68 L37 68 Z" fill="#f8fafc" />
-          <path d="M23 36 C23 22, 57 22, 57 36 C57 50, 49 58, 40 58 C31 58, 23 50, 23 36 Z" fill="#ffe6d5" />
-          <path d="M22 35 C24 20, 56 20, 58 35 C53 29, 47 28, 43 39 L40 31 L37 40 C33 29, 27 30, 22 35 Z" fill="url(#mikuHair)" />
-          <path d="M22 34 L20 52 L27 50 L27 36 Z" fill="url(#mikuHair)" />
-          <path d="M58 34 L60 52 L53 50 L53 36 Z" fill="url(#mikuHair)" />
-          <ellipse cx="33" cy="42" rx="3.2" ry="4.2" fill="#1e293b" />
-          <ellipse cx="47" cy="42" rx="3.2" ry="4.2" fill="#1e293b" />
-          <circle cx="32" cy="40.5" r="1.3" fill="#ffffff" />
-          <circle cx="46" cy="40.5" r="1.3" fill="#ffffff" />
-          <ellipse cx="28.5" cy="46.5" rx="2.8" ry="1.5" fill="#fda4af" opacity="0.65" />
-          <ellipse cx="51.5" cy="46.5" rx="2.8" ry="1.5" fill="#fda4af" opacity="0.65" />
-          <path d="M37.5 49.5 Q40 51.5 42.5 49.5" stroke="#9f1239" stroke-width="1.7" fill="none" stroke-linecap="round" />
-          <rect x="13" y="27" width="8" height="20" rx="4" fill="url(#mikuHeadset)" />
-          <rect x="59" y="27" width="8" height="20" rx="4" fill="url(#mikuHeadset)" />
-          <rect x="15.5" y="31" width="3" height="12" rx="1.5" fill="#bae6fd" />
-          <rect x="61.5" y="31" width="3" height="12" rx="1.5" fill="#bae6fd" />
-          <path d="M17 27 C22 10, 58 10, 63 27" stroke="#1d4ed8" stroke-width="4.2" fill="none" stroke-linecap="round" />
-        </svg>
+        <img
+          id="brandLogoImg"
+          class="logo-img hidden"
+          src="./miku-rosas-azules.jpg"
+          alt="Miku Nakano"
+        />
+        <span id="brandLogoFallback" class="logo-fallback">MK</span>
       </div>
       <span>Miku Nakano</span>
     </div>
@@ -581,8 +599,8 @@
           Panel web para vincular tu número, administrar tus sesiones y consultar utilidades, IA, stickers y multimedia para WhatsApp. Admin: Amane.
         </p>
         <div class="guest-box">
-          <div class="guest-title">Hola, Invitado</div>
-          <div class="guest-sub" id="planStatus">Selecciona un plan para previsualizar o preparar tu vinculación en el panel.</div>
+          <div class="guest-title" id="userGreeting">Hola, Invitado</div>
+          <div class="guest-sub" id="planStatus">Inicia sesión para elegir un plan o generar tu código de 8 dígitos.</div>
           <button class="btn" id="accountBtn" type="button">Cuenta</button>
         </div>
         <div class="action-row">
@@ -591,9 +609,9 @@
           <a class="btn" href="https://www.tiktok.com/@amane_nakano" target="_blank" rel="noopener noreferrer">TikTok @Amane_nakano</a>
         </div>
 
-        <div class="quick-pair-box open" id="quickPairBox">
+        <div class="quick-pair-box" id="quickPairBox">
           <div class="guest-title">Vincular con código de 8 dígitos</div>
-          <div class="guest-sub">Escribe tu número y genera al instante tu código de 8 dígitos para activar el bot.</div>
+          <div class="guest-sub">Escribe tu número para generar tu código de 8 dígitos (requiere sesión iniciada).</div>
           <form id="homePairForm">
             <div class="phone-row">
               <select id="homeCountryCode" class="code-select" aria-label="Código de país en inicio">
@@ -649,7 +667,7 @@
       <div class="card">
         <span class="status-pill">Planes de acceso</span>
         <h2>Elige tu plan</h2>
-        <p class="desc">Toca un plan para marcarlo como activo y preparar tu vinculación.</p>
+        <p class="desc">Toca un plan para seleccionarlo (si no iniciaste sesión, te pedirá iniciar sesión primero).</p>
 
         <div class="plans-grid">
           <button class="plan-card" type="button" data-plan="Plan Básico · 0 pesos">
@@ -819,10 +837,35 @@
     <button class="nav-btn" data-target="view-ideas" type="button">Ideas</button>
   </nav>
 
+  <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+    <div class="modal-card">
+      <span class="status-pill">Acceso requerido</span>
+      <h2 id="loginModalTitle">Iniciar sesión</h2>
+      <p class="desc">Inicia sesión para poder seleccionar un plan o vincular tu número con código de 8 dígitos.</p>
+      <form id="loginForm">
+        <input
+          id="loginUserInput"
+          class="modal-input"
+          type="text"
+          placeholder="Tu nombre o correo (ej. Amane)"
+          aria-label="Tu nombre o correo"
+        />
+        <div class="action-row">
+          <button class="btn btn-primary" type="submit">Entrar ahora</button>
+          <button class="btn" id="closeLoginModalBtn" type="button">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
+      var isLoggedIn = false;
+      var currentUserName = "Invitado";
+      var pendingAction = null;
+
       var toastEl = document.getElementById("toast");
       var toastTimer;
 
@@ -834,6 +877,103 @@
         toastTimer = setTimeout(function () {
           toastEl.classList.remove("show");
         }, 2200);
+      }
+
+      var brandLogoImg = document.getElementById("brandLogoImg");
+      var brandLogoFallback = document.getElementById("brandLogoFallback");
+      if (brandLogoImg && brandLogoFallback) {
+        if (brandLogoImg.complete && brandLogoImg.naturalWidth > 0) {
+          brandLogoImg.classList.remove("hidden");
+          brandLogoFallback.classList.add("hidden");
+        }
+        brandLogoImg.onload = function () {
+          brandLogoImg.classList.remove("hidden");
+          brandLogoFallback.classList.add("hidden");
+        };
+        brandLogoImg.onerror = function () {
+          brandLogoImg.classList.add("hidden");
+          brandLogoFallback.classList.remove("hidden");
+        };
+      }
+
+      var loginBtn = document.getElementById("loginBtn");
+      var loginModal = document.getElementById("loginModal");
+      var loginForm = document.getElementById("loginForm");
+      var loginUserInput = document.getElementById("loginUserInput");
+      var closeLoginModalBtn = document.getElementById("closeLoginModalBtn");
+      var userGreeting = document.getElementById("userGreeting");
+
+      function updateSessionUI() {
+        if (userGreeting) {
+          userGreeting.textContent = isLoggedIn ? "Hola, " + currentUserName : "Hola, Invitado";
+        }
+        if (loginBtn) {
+          loginBtn.textContent = isLoggedIn ? "Sesión activa" : "Iniciar sesión";
+        }
+      }
+
+      function openLoginModal(afterLoginFn) {
+        pendingAction = typeof afterLoginFn === "function" ? afterLoginFn : null;
+        if (loginModal) {
+          loginModal.classList.add("open");
+          if (loginUserInput) {
+            setTimeout(function () { loginUserInput.focus(); }, 50);
+          }
+        }
+        showToast("Primero inicia sesión para continuar");
+      }
+
+      function closeLoginModal() {
+        pendingAction = null;
+        if (loginModal) {
+          loginModal.classList.remove("open");
+        }
+      }
+
+      function requireSession(fn) {
+        if (isLoggedIn) {
+          fn();
+          return;
+        }
+        openLoginModal(fn);
+      }
+
+      if (loginBtn) {
+        loginBtn.addEventListener("click", function () {
+          if (isLoggedIn) {
+            showToast("Sesión iniciada como " + currentUserName);
+            return;
+          }
+          openLoginModal(null);
+        });
+      }
+
+      if (closeLoginModalBtn) {
+        closeLoginModalBtn.addEventListener("click", closeLoginModal);
+      }
+
+      if (loginModal) {
+        loginModal.addEventListener("click", function (e) {
+          if (e.target === loginModal) {
+            closeLoginModal();
+          }
+        });
+      }
+
+      if (loginForm) {
+        loginForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var typed = loginUserInput ? loginUserInput.value.trim() : "";
+          currentUserName = typed || "Usuario";
+          isLoggedIn = true;
+          updateSessionUI();
+          var runAfter = pendingAction;
+          closeLoginModal();
+          showToast("Sesión iniciada como " + currentUserName);
+          if (runAfter) {
+            runAfter();
+          }
+        });
       }
 
       function makeEightDigitCode() {
@@ -866,7 +1006,6 @@
       var homePhoneInput = document.getElementById("homePhoneInput");
       if (quickCodeBtn && quickPairBox) {
         quickCodeBtn.addEventListener("click", function () {
-          quickPairBox.classList.add("open");
           quickPairBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
           if (homePhoneInput) homePhoneInput.focus();
         });
@@ -879,24 +1018,38 @@
       var homePairCodeValue = document.getElementById("homePairCodeValue");
       var copyHomeCodeBtn = document.getElementById("copyHomeCodeBtn");
 
-      if (homePairForm && homePhoneInput && homePairResult) {
+      function runHomePairing() {
+        var digits = homePhoneInput ? homePhoneInput.value.replace(/\D/g, "") : "";
+        if (digits.length < 7) {
+          showToast("Ingresa un número de teléfono válido");
+          return;
+        }
+        var code8 = makeEightDigitCode();
+        var prefix = homeCountryCode ? homeCountryCode.value : "+52";
+        if (homePairPhoneLabel) {
+          homePairPhoneLabel.textContent = "Código de 8 dígitos para " + prefix + " " + digits + ":";
+        }
+        if (homePairCodeValue) {
+          homePairCodeValue.textContent = code8;
+        }
+        if (homePairResult) {
+          homePairResult.classList.add("show");
+        }
+        showToast("Código de 8 dígitos generado");
+      }
+
+      if (homePairForm && homePhoneInput) {
+        homePhoneInput.addEventListener("focus", function () {
+          if (!isLoggedIn) {
+            homePhoneInput.blur();
+            openLoginModal(function () {
+              setTimeout(function () { homePhoneInput.focus(); }, 80);
+            });
+          }
+        });
         homePairForm.addEventListener("submit", function (e) {
           e.preventDefault();
-          var digits = homePhoneInput.value.replace(/\D/g, "");
-          if (digits.length < 7) {
-            showToast("Ingresa un número de teléfono válido");
-            return;
-          }
-          var code8 = makeEightDigitCode();
-          var prefix = homeCountryCode ? homeCountryCode.value : "+52";
-          if (homePairPhoneLabel) {
-            homePairPhoneLabel.textContent = "Código de 8 dígitos para " + prefix + " " + digits + ":";
-          }
-          if (homePairCodeValue) {
-            homePairCodeValue.textContent = code8;
-          }
-          homePairResult.classList.add("show");
-          showToast("Código de 8 dígitos generado");
+          requireSession(runHomePairing);
         });
       }
 
@@ -946,24 +1099,30 @@
       var planCards = document.querySelectorAll(".plan-card[data-plan]");
       var planStatus = document.getElementById("planStatus");
 
+      function selectPlanCard(card) {
+        var selected = card.getAttribute("data-plan");
+        planCards.forEach(function (c) {
+          var active = c === card;
+          c.classList.toggle("selected", active);
+          var pill = c.querySelector(".plan-pill");
+          if (pill) {
+            if (!pill.getAttribute("data-orig")) {
+              pill.setAttribute("data-orig", pill.textContent);
+            }
+            pill.textContent = active ? "✓ SELECCIONADO" : pill.getAttribute("data-orig");
+          }
+        });
+        if (planStatus) {
+          planStatus.textContent = "Plan seleccionado: " + selected;
+        }
+        showToast("Plan activo: " + selected);
+      }
+
       planCards.forEach(function (card) {
         card.addEventListener("click", function () {
-          var selected = card.getAttribute("data-plan");
-          planCards.forEach(function (c) {
-            var active = c === card;
-            c.classList.toggle("selected", active);
-            var pill = c.querySelector(".plan-pill");
-            if (pill) {
-              if (!pill.getAttribute("data-orig")) {
-                pill.setAttribute("data-orig", pill.textContent);
-              }
-              pill.textContent = active ? "✓ SELECCIONADO" : pill.getAttribute("data-orig");
-            }
+          requireSession(function () {
+            selectPlanCard(card);
           });
-          if (planStatus) {
-            planStatus.textContent = "Plan seleccionado: " + selected;
-          }
-          showToast("Plan activo: " + selected);
         });
       });
 
@@ -974,24 +1133,38 @@
       var pairPhoneLabel = document.getElementById("pairPhoneLabel");
       var pairCodeValue = document.getElementById("pairCodeValue");
 
-      if (pairForm && phoneInput && pairResult) {
+      function runTabPairing() {
+        var digits = phoneInput ? phoneInput.value.replace(/\D/g, "") : "";
+        if (digits.length < 7) {
+          showToast("Ingresa un número de teléfono válido");
+          return;
+        }
+        var prefix = countryCode ? countryCode.value : "+52";
+        var code8 = makeEightDigitCode();
+        if (pairPhoneLabel) {
+          pairPhoneLabel.textContent = "Número preparado: " + prefix + " " + digits;
+        }
+        if (pairCodeValue) {
+          pairCodeValue.textContent = code8;
+        }
+        if (pairResult) {
+          pairResult.classList.add("show");
+        }
+        showToast("Código de 8 dígitos generado");
+      }
+
+      if (pairForm && phoneInput) {
+        phoneInput.addEventListener("focus", function () {
+          if (!isLoggedIn) {
+            phoneInput.blur();
+            openLoginModal(function () {
+              setTimeout(function () { phoneInput.focus(); }, 80);
+            });
+          }
+        });
         pairForm.addEventListener("submit", function (e) {
           e.preventDefault();
-          var digits = phoneInput.value.replace(/\D/g, "");
-          if (digits.length < 7) {
-            showToast("Ingresa un número de teléfono válido");
-            return;
-          }
-          var prefix = countryCode ? countryCode.value : "+52";
-          var code8 = makeEightDigitCode();
-          if (pairPhoneLabel) {
-            pairPhoneLabel.textContent = "Número preparado: " + prefix + " " + digits;
-          }
-          if (pairCodeValue) {
-            pairCodeValue.textContent = code8;
-          }
-          pairResult.classList.add("show");
-          showToast("Código de 8 dígitos generado");
+          requireSession(runTabPairing);
         });
       }
 
@@ -1089,11 +1262,12 @@
       document.getElementById("commandsBtn").addEventListener("click", function () {
         openView("view-comandos");
       });
-      document.getElementById("loginBtn").addEventListener("click", function () {
-        showToast("Inicio de sesión listo para conectar al backend");
-      });
       document.getElementById("accountBtn").addEventListener("click", function () {
-        showToast("Modo invitado · VIP aportación / 2 meses gratis sin tarjeta");
+        if (!isLoggedIn) {
+          openLoginModal(null);
+          return;
+        }
+        showToast("Cuenta activa: " + currentUserName);
       });
     })();
   </script>
