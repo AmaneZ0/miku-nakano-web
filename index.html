@@ -195,6 +195,24 @@
       object-fit: cover;
     }
 
+    .url-box {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .url-input {
+      flex: 1 1 220px;
+      min-width: 0;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
     .banner-footer {
       display: flex;
       justify-content: space-between;
@@ -284,4 +302,230 @@
     }
 
     .toast.show {
-      
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-badge">MN</span>
+      <span>Miku Nakano</span>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="loginBtn" type="button">Iniciar sesión</button>
+      <button class="btn" id="themeBtn" type="button">Tema: Claro</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section-view active" id="view-inicio">
+      <div class="card">
+        <span class="status-pill">Beta · En desarrollo</span>
+        <h1>Miku Nakano Bot</h1>
+        <p class="desc">
+          Panel web para vincular tu número, administrar tus sesiones y consultar utilidades, IA, stickers y multimedia para WhatsApp. Admin: Amane.
+        </p>
+        <div class="guest-box">
+          <div class="guest-title">Hola, Invitado</div>
+          <div class="guest-sub">Versión beta en desarrollo · Sin tarjeta requerida al iniciar.</div>
+          <button class="btn" id="accountBtn" type="button">Cuenta</button>
+        </div>
+        <div class="action-row">
+          <button class="btn btn-primary" id="linkBtn" type="button">Vincular WhatsApp →</button>
+          <button class="btn" id="commandsBtn" type="button">Ver comandos</button>
+          <a class="btn" href="https://www.tiktok.com/@amane_nakano" target="_blank" rel="noopener noreferrer">TikTok @Amane_nakano</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="miku-banner-wrap">
+          <img
+            id="mikuBannerImg"
+            class="miku-banner-img"
+            src="./b99283015d617570ad096745ab12cf08.jpg"
+            alt="Miku Nakano"
+          />
+        </div>
+        <div class="url-box">
+          <input
+            id="bannerUrlInput"
+            class="url-input"
+            type="text"
+            value="./b99283015d617570ad096745ab12cf08.jpg"
+            placeholder="Pega URL o nombre de imagen (ej. ./miku.jpg)"
+            aria-label="URL o nombre de imagen del banner"
+          />
+          <button class="btn" id="applyImgUrlBtn" type="button">Cambiar imagen</button>
+        </div>
+        <div class="banner-footer">
+          <span>Vista previa del panel · En desarrollo</span>
+          <span>Controlado por Amane</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="status-pill">Planes de acceso · Beta</span>
+        <h2>Elige tu plan</h2>
+        <div class="plans-grid">
+          <div class="plan-item">
+            <div class="plan-name">Plan Básico · 0 pesos</div>
+            <div class="plan-detail">Acceso inicial en 0 pesos durante la etapa de prueba para revisar el panel y preparar tu sesión.</div>
+          </div>
+          <div class="plan-item">
+            <div class="plan-name">VIP · 2 meses gratis</div>
+            <div class="plan-detail">Acceso VIP gratuito por 2 meses sin tarjeta requerida. Al cumplirse los 2 meses, el servicio se suspende automáticamente si no se renueva.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-view" id="view-vincular">
+      <div class="card">
+        <span class="status-pill">Sesiones WhatsApp</span>
+        <h2>Vincular número</h2>
+        <p class="desc">Conecta tu sesión de WhatsApp al panel de Miku Nakano Bot para administrar comandos y estado de prueba.</p>
+        <div class="guest-box">
+          <div class="guest-title">Estado actual: Pendiente de backend</div>
+          <div class="guest-sub">La interfaz está lista para conectar el código QR o código de vinculación con tu servidor multiusuario.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-view" id="view-comandos">
+      <div class="card">
+        <span class="status-pill">Catálogo</span>
+        <h2>Comandos disponibles</h2>
+        <div class="plans-grid">
+          <div class="plan-item">
+            <div class="plan-name">IA y utilidades</div>
+            <div class="plan-detail">Respuestas asistidas, consultas rápidas y herramientas para chats y grupos.</div>
+          </div>
+          <div class="plan-item">
+            <div class="plan-name">Stickers y multimedia</div>
+            <div class="plan-detail">Creación de stickers y descarga/gestión multimedia en WhatsApp.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-view" id="view-ideas">
+      <div class="card">
+        <span class="status-pill">Roadmap</span>
+        <h2>Próximas funciones</h2>
+        <div class="plans-grid">
+          <div class="plan-item">
+            <div class="plan-name">Control automático de 2 meses</div>
+            <div class="plan-detail">Registro de fecha de inicio por usuario y suspensión automática al terminar el periodo gratuito.</div>
+          </div>
+          <div class="plan-item">
+            <div class="plan-name">Panel multiusuario</div>
+            <div class="plan-detail">Cuentas individuales con aislamiento de sesión y administración centralizada por Amane.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button class="nav-btn active" data-target="view-inicio" type="button">Inicio</button>
+    <button class="nav-btn" data-target="view-vincular" type="button">Vincular</button>
+    <button class="nav-btn" data-target="view-comandos" type="button">Comandos</button>
+    <button class="nav-btn" data-target="view-ideas" type="button">Ideas</button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var toastEl = document.getElementById("toast");
+      var toastTimer;
+
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 2200);
+      }
+
+      var themeBtn = document.getElementById("themeBtn");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var html = document.documentElement;
+          var isDark = html.getAttribute("data-theme") === "dark";
+          var next = isDark ? "light" : "dark";
+          html.setAttribute("data-theme", next);
+          themeBtn.textContent = next === "dark" ? "Tema: Oscuro" : "Tema: Claro";
+          showToast(next === "dark" ? "Tema oscuro activado" : "Tema claro activado");
+        });
+      }
+
+      var bannerImg = document.getElementById("mikuBannerImg");
+      var bannerUrlInput = document.getElementById("bannerUrlInput");
+      var applyImgUrlBtn = document.getElementById("applyImgUrlBtn");
+
+      if (applyImgUrlBtn && bannerImg && bannerUrlInput) {
+        applyImgUrlBtn.addEventListener("click", function () {
+          var val = bannerUrlInput.value.trim();
+          if (!val) {
+            showToast("Escribe una URL o nombre de imagen");
+            return;
+          }
+          bannerImg.src = val;
+          showToast("Vista previa de imagen actualizada");
+        });
+      }
+
+      var navButtons = document.querySelectorAll(".nav-btn");
+      var views = document.querySelectorAll(".section-view");
+
+      function openView(targetId) {
+        views.forEach(function (v) {
+          v.classList.toggle("active", v.id === targetId);
+        });
+        navButtons.forEach(function (b) {
+          b.classList.toggle("active", b.dataset.target === targetId);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      navButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openView(btn.dataset.target);
+        });
+      });
+
+      var linkBtn = document.getElementById("linkBtn");
+      if (linkBtn) {
+        linkBtn.addEventListener("click", function () {
+          openView("view-vincular");
+        });
+      }
+
+      var commandsBtn = document.getElementById("commandsBtn");
+      if (commandsBtn) {
+        commandsBtn.addEventListener("click", function () {
+          openView("view-comandos");
+        });
+      }
+
+      var loginBtn = document.getElementById("loginBtn");
+      if (loginBtn) {
+        loginBtn.addEventListener("click", function () {
+          showToast("Inicio de sesión listo para conectar al backend");
+        });
+      }
+
+      var accountBtn = document.getElementById("accountBtn");
+      if (accountBtn) {
+        accountBtn.addEventListener("click", function () {
+          showToast("Modo invitado · VIP 2 meses gratis sin tarjeta");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
