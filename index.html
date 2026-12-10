@@ -15,8 +15,10 @@
       --accent: #2563eb;
       --accent-2: #7c3aed;
       --accent-soft: #e0e7ff;
-      --vip-soft: #f3e8ff;
-      --vip-accent: #7c3aed;
+      --vip-bg: #f5f3ff;
+      --vip-border: #8b5cf6;
+      --vip-pill-bg: #ede9fe;
+      --vip-pill-text: #6d28d9;
       --border: #e2e8f0;
       --shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
     }
@@ -31,8 +33,10 @@
       --accent: #60a5fa;
       --accent-2: #a78bfa;
       --accent-soft: rgba(96, 165, 250, 0.16);
-      --vip-soft: rgba(167, 139, 250, 0.16);
-      --vip-accent: #a78bfa;
+      --vip-bg: rgba(139, 92, 246, 0.14);
+      --vip-border: #a78bfa;
+      --vip-pill-bg: rgba(167, 139, 250, 0.22);
+      --vip-pill-text: #ddd6fe;
       --border: #263244;
       --shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
     }
@@ -265,10 +269,404 @@
     .plan-card {
       width: 100%;
       text-align: left;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
       color: var(--text);
       border-radius: 20px;
       padding: 18px;
       cursor: pointer;
-      box
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .plan-card:active {
+      transform: scale(0.99);
+    }
+
+    .plan-card--vip {
+      background: var(--vip-bg);
+      border-color: var(--vip-border);
+      box-shadow: 0 10px 24px rgba(124, 58, 237, 0.14);
+    }
+
+    .plan-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.18);
+    }
+
+    .plan-card--vip.selected {
+      border-color: var(--vip-border);
+      background: var(--vip-pill-bg);
+      box-shadow: 0 12px 26px rgba(124, 58, 237, 0.24);
+    }
+
+    .plan-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .plan-title {
+      font-weight: 800;
+      font-size: 1.04rem;
+    }
+
+    .plan-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .plan-card--vip .plan-pill {
+      background: var(--vip-pill-bg);
+      color: var(--vip-pill-text);
+    }
+
+    .plan-card.selected .plan-pill {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .plan-card--vip.selected .plan-pill {
+      background: var(--accent-2);
+      color: #ffffff;
+    }
+
+    .plan-price {
+      font-weight: 800;
+      font-size: 1.28rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .plan-list {
+      list-style: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .section-view {
+      display: none;
+    }
+
+    .section-view.active {
+      display: grid;
+      gap: 16px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 74px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 30;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-badge">MN</span>
+      <span>Miku Nakano</span>
+    </div>
+    <div class="top-actions">
+      <button class="btn" id="loginBtn" type="button">Iniciar sesión</button>
+      <button class="btn" id="themeBtn" type="button">Tema</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section-view active" id="view-inicio">
+      <div class="card">
+        <span class="status-pill">Beta · En desarrollo</span>
+        <h1>Miku Nakano Bot</h1>
+        <p class="desc">
+          Panel web para vincular tu número, administrar tus sesiones y consultar utilidades, IA, stickers y multimedia para WhatsApp. Admin: Amane.
+        </p>
+        <div class="guest-box">
+          <div class="guest-title">Hola, Invitado</div>
+          <div class="guest-sub" id="planStatus">Selecciona un plan para previsualizar o preparar tu vinculación en el panel.</div>
+          <button class="btn" id="accountBtn" type="button">Cuenta</button>
+        </div>
+        <div class="action-row">
+          <button class="btn btn-primary" id="linkBtn" type="button">Vincular WhatsApp →</button>
+          <button class="btn" id="commandsBtn" type="button">Ver comandos</button>
+          <a class="btn" href="https://www.tiktok.com/@amane_nakano" target="_blank" rel="noopener noreferrer">TikTok @Amane_nakano</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="preview-stage">
+          <img id="previewImg" class="preview-img hidden" src="" alt="Miku Nakano" />
+          <div id="previewLabel" class="preview-label">Miku Nakano Bot | Vista Previa del Panel</div>
+        </div>
+        <div class="preview-footer">
+          <span class="preview-caption">Panel oficial de Miku Nakano Bot</span>
+          <button class="btn" id="toggleUrlBtn" type="button">Cambiar URL de imagen</button>
+        </div>
+        <div class="url-panel" id="urlPanel">
+          <input
+            id="imgUrlInput"
+            class="url-input"
+            type="text"
+            placeholder="Pega URL o nombre de archivo de imagen"
+            aria-label="URL o nombre de archivo de imagen"
+          />
+          <button class="btn btn-primary" id="saveImgBtn" type="button">Aplicar</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="status-pill">Planes de acceso</span>
+        <h2>Elige tu plan</h2>
+        <p class="desc">Selecciona un plan para previsualizar o preparar tu vinculación en el panel.</p>
+
+        <div class="plans-grid">
+          <button class="plan-card" type="button" data-plan="Plan Básico · 0 pesos">
+            <div class="plan-head">
+              <span class="plan-title">Plan Básico</span>
+              <span class="plan-pill">0 PESOS</span>
+            </div>
+            <div class="plan-price">0 pesos</div>
+            <ul class="plan-list">
+              <li>• Acceso inicial durante la etapa de prueba</li>
+              <li>• Comandos esenciales y consulta del panel</li>
+              <li>• Preparación rápida de tu sesión</li>
+            </ul>
+          </button>
+
+          <button class="plan-card plan-card--vip" type="button" data-plan="VIP · 2 meses gratis">
+            <div class="plan-head">
+              <span class="plan-title">VIP</span>
+              <span class="plan-pill">2 MESES GRATIS</span>
+            </div>
+            <div class="plan-price">2 meses gratis</div>
+            <ul class="plan-list">
+              <li>• Acceso VIP gratuito por 2 meses sin tarjeta</li>
+              <li>• Prioridad en herramientas y utilidades del bot</li>
+              <li>• Suspensión automática al cumplirse los 2 meses si no se renueva</li>
+            </ul>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-view" id="view-vincular">
+      <div class="card">
+        <span class="status-pill">Sesiones WhatsApp</span>
+        <h2>Vincular número</h2>
+        <p class="desc">Conecta tu sesión de WhatsApp al panel de Miku Nakano Bot para administrar comandos y estado de prueba.</p>
+        <div class="guest-box">
+          <div class="guest-title">Estado actual: Pendiente de backend</div>
+          <div class="guest-sub">La interfaz está lista para conectar el código QR o código de vinculación con tu servidor multiusuario.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-view" id="view-comandos">
+      <div class="card">
+        <span class="status-pill">Catálogo</span>
+        <h2>Comandos disponibles</h2>
+        <div class="plans-grid">
+          <div class="plan-card">
+            <div class="plan-title">IA y utilidades</div>
+            <p class="desc" style="margin-top:6px;margin-bottom:0;">Respuestas asistidas, consultas rápidas y herramientas para chats y grupos.</p>
+          </div>
+          <div class="plan-card">
+            <div class="plan-title">Stickers y multimedia</div>
+            <p class="desc" style="margin-top:6px;margin-bottom:0;">Creación de stickers y descarga/gestión multimedia en WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-view" id="view-ideas">
+      <div class="card">
+        <span class="status-pill">Roadmap</span>
+        <h2>Próximas funciones</h2>
+        <div class="plans-grid">
+          <div class="plan-card">
+            <div class="plan-title">Control automático de 2 meses</div>
+            <p class="desc" style="margin-top:6px;margin-bottom:0;">Registro de fecha de inicio por usuario y suspensión automática al terminar el periodo gratuito.</p>
+          </div>
+          <div class="plan-card">
+            <div class="plan-title">Panel multiusuario</div>
+            <p class="desc" style="margin-top:6px;margin-bottom:0;">Cuentas individuales con aislamiento de sesión y administración centralizada por Amane.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button class="nav-btn active" data-target="view-inicio" type="button">Inicio</button>
+    <button class="nav-btn" data-target="view-vincular" type="button">Vincular</button>
+    <button class="nav-btn" data-target="view-comandos" type="button">Comandos</button>
+    <button class="nav-btn" data-target="view-ideas" type="button">Ideas</button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var toastEl = document.getElementById("toast");
+      var toastTimer;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove("show");
+        }, 2200);
+      }
+
+      var themeBtn = document.getElementById("themeBtn");
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var html = document.documentElement;
+          var next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          html.setAttribute("data-theme", next);
+          showToast(next === "dark" ? "Tema oscuro activado" : "Tema claro activado");
+        });
+      }
+
+      var toggleUrlBtn = document.getElementById("toggleUrlBtn");
+      var urlPanel = document.getElementById("urlPanel");
+      var imgUrlInput = document.getElementById("imgUrlInput");
+      var saveImgBtn = document.getElementById("saveImgBtn");
+      var previewImg = document.getElementById("previewImg");
+      var previewLabel = document.getElementById("previewLabel");
+
+      if (toggleUrlBtn && urlPanel) {
+        toggleUrlBtn.addEventListener("click", function () {
+          urlPanel.classList.toggle("open");
+        });
+      }
+
+      if (saveImgBtn && previewImg && previewLabel && imgUrlInput) {
+        saveImgBtn.addEventListener("click", function () {
+          var val = imgUrlInput.value.trim();
+          if (!val) {
+            previewImg.src = "";
+            previewImg.classList.add("hidden");
+            previewLabel.classList.remove("hidden");
+            showToast("Vista previa restaurada");
+            return;
+          }
+          previewImg.onload = function () {
+            previewImg.classList.remove("hidden");
+            previewLabel.classList.add("hidden");
+            showToast("Imagen aplicada");
+          };
+          previewImg.onerror = function () {
+            previewImg.classList.add("hidden");
+            previewLabel.classList.remove("hidden");
+            showToast("No se pudo cargar esa imagen");
+          };
+          previewImg.src = val;
+        });
+      }
+
+      var planCards = document.querySelectorAll(".plan-card[data-plan]");
+      var planStatus = document.getElementById("planStatus");
+
+      planCards.forEach(function (card) {
+        card.addEventListener("click", function () {
+          var selected = card.getAttribute("data-plan");
+          planCards.forEach(function (c) {
+            c.classList.toggle("selected", c === card);
+          });
+          if (planStatus) {
+            planStatus.textContent = "Plan seleccionado: " + selected;
+          }
+          showToast("Seleccionaste: " + selected);
+        });
+      });
+
+      var navButtons = document.querySelectorAll(".nav-btn");
+      var views = document.querySelectorAll(".section-view");
+
+      function openView(id) {
+        views.forEach(function (v) {
+          v.classList.toggle("active", v.id === id);
+        });
+        navButtons.forEach(function (b) {
+          b.classList.toggle("active", b.dataset.target === id);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      navButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openView(btn.dataset.target);
+        });
+      });
+
+      document.getElementById("linkBtn").addEventListener("click", function () {
+        openView("view-vincular");
+      });
+      document.getElementById("commandsBtn").addEventListener("click", function () {
+        openView("view-comandos");
+      });
+      document.getElementById("loginBtn").addEventListener("click", function () {
+        showToast("Inicio de sesión listo para conectar al backend");
+      });
+      document.getElementById("accountBtn").addEventListener("click", function () {
+        showToast("Modo invitado · VIP 2 meses gratis sin tarjeta");
+      });
+    })();
+  </script>
+</body>
+</html>
