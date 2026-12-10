@@ -195,6 +195,17 @@
       object-fit: cover;
     }
 
+    .img-error-note {
+      display: none;
+      font-size: 0.82rem;
+      color: #dc2626;
+      margin-bottom: 10px;
+    }
+
+    .img-error-note.show {
+      display: block;
+    }
+
     .url-box {
       display: flex;
       gap: 8px;
@@ -229,16 +240,53 @@
       margin-top: 12px;
     }
 
-    .plan-item {
+    .plan-card-btn {
+      width: 100%;
+      text-align: left;
       border: 1px solid var(--border);
       background: var(--surface-2);
+      color: var(--text);
       border-radius: 16px;
       padding: 14px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .plan-card-btn:active {
+      transform: scale(0.99);
+    }
+
+    .plan-card-btn.selected {
+      border-color: var(--accent);
+      background: rgba(37, 99, 235, 0.12);
+    }
+
+    .plan-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
     }
 
     .plan-name {
       font-weight: 700;
-      margin-bottom: 4px;
+    }
+
+    .plan-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .plan-card-btn.selected .plan-badge {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
     }
 
     .plan-detail {
@@ -328,7 +376,7 @@
         </p>
         <div class="guest-box">
           <div class="guest-title">Hola, Invitado</div>
-          <div class="guest-sub">Versión beta en desarrollo · Sin tarjeta requerida al iniciar.</div>
+          <div class="guest-sub" id="selectedPlanStatus">Plan actual: Ninguno seleccionado · Sin tarjeta requerida.</div>
           <button class="btn" id="accountBtn" type="button">Cuenta</button>
         </div>
         <div class="action-row">
@@ -346,6 +394,9 @@
             src="./b99283015d617570ad096745ab12cf08.jpg"
             alt="Miku Nakano"
           />
+        </div>
+        <div class="img-error-note" id="imgErrorNote">
+          No se encontró esa imagen en el repositorio. Escribe el nombre exacto del archivo (ej. ./miku.jpg) y toca Cambiar imagen.
         </div>
         <div class="url-box">
           <input
@@ -368,14 +419,21 @@
         <span class="status-pill">Planes de acceso · Beta</span>
         <h2>Elige tu plan</h2>
         <div class="plans-grid">
-          <div class="plan-item">
-            <div class="plan-name">Plan Básico · 0 pesos</div>
+          <button class="plan-card-btn" type="button" data-plan="Plan Básico · 0 pesos">
+            <div class="plan-header">
+              <span class="plan-name">Plan Básico · 0 pesos</span>
+              <span class="plan-badge">Seleccionar</span>
+            </div>
             <div class="plan-detail">Acceso inicial en 0 pesos durante la etapa de prueba para revisar el panel y preparar tu sesión.</div>
-          </div>
-          <div class="plan-item">
-            <div class="plan-name">VIP · 2 meses gratis</div>
+          </button>
+
+          <button class="plan-card-btn" type="button" data-plan="VIP · 2 meses gratis">
+            <div class="plan-header">
+              <span class="plan-name">VIP · 2 meses gratis</span>
+              <span class="plan-badge">Seleccionar</span>
+            </div>
             <div class="plan-detail">Acceso VIP gratuito por 2 meses sin tarjeta requerida. Al cumplirse los 2 meses, el servicio se suspende automáticamente si no se renueva.</div>
-          </div>
+          </button>
         </div>
       </div>
     </section>
@@ -466,6 +524,16 @@
       var bannerImg = document.getElementById("mikuBannerImg");
       var bannerUrlInput = document.getElementById("bannerUrlInput");
       var applyImgUrlBtn = document.getElementById("applyImgUrlBtn");
+      var imgErrorNote = document.getElementById("imgErrorNote");
+
+      if (bannerImg && imgErrorNote) {
+        bannerImg.addEventListener("load", function () {
+          imgErrorNote.classList.remove("show");
+        });
+        bannerImg.addEventListener("error", function () {
+          imgErrorNote.classList.add("show");
+        });
+      }
 
       if (applyImgUrlBtn && bannerImg && bannerUrlInput) {
         applyImgUrlBtn.addEventListener("click", function () {
@@ -474,10 +542,32 @@
             showToast("Escribe una URL o nombre de imagen");
             return;
           }
+          if (imgErrorNote) imgErrorNote.classList.remove("show");
           bannerImg.src = val;
-          showToast("Vista previa de imagen actualizada");
+          showToast("Probando imagen...");
         });
       }
+
+      var planButtons = document.querySelectorAll(".plan-card-btn");
+      var selectedPlanStatus = document.getElementById("selectedPlanStatus");
+
+      planButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var planName = btn.getAttribute("data-plan");
+          planButtons.forEach(function (b) {
+            var isCurrent = b === btn;
+            b.classList.toggle("selected", isCurrent);
+            var badge = b.querySelector(".plan-badge");
+            if (badge) {
+              badge.textContent = isCurrent ? "Seleccionado" : "Seleccionar";
+            }
+          });
+          if (selectedPlanStatus) {
+            selectedPlanStatus.textContent = "Plan seleccionado: " + planName + " · Sin tarjeta requerida.";
+          }
+          showToast("Seleccionaste: " + planName);
+        });
+      });
 
       var navButtons = document.querySelectorAll(".nav-btn");
       var views = document.querySelectorAll(".section-view");
