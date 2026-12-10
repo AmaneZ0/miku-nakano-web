@@ -6,39 +6,33 @@
   <title>Miku Nakano Bot · Panel Web</title>
   <style>
     :root {
-      --bg-1: #eef2ff;
-      --bg-2: #fdf2f8;
+      --bg-1: #dbeafe;
+      --bg-2: #e0f2fe;
       --surface: #ffffff;
-      --surface-2: #f5f7fb;
+      --surface-2: #f1f5f9;
       --text: #0f172a;
-      --muted: #64748b;
-      --accent: #2563eb;
-      --accent-2: #7c3aed;
-      --accent-soft: #e0e7ff;
-      --pink-bg: #fdf2f8;
-      --pink-border: #ec4899;
-      --pink-pill-bg: #fce7f3;
-      --pink-pill-text: #be185d;
-      --border: #e2e8f0;
-      --shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-2: #0284c7;
+      --accent-soft: #dbeafe;
+      --accent-border: #2563eb;
+      --border: #cbd5e1;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
     }
 
     html[data-theme="dark"] {
-      --bg-1: #0b1120;
-      --bg-2: #241126;
-      --surface: #111827;
+      --bg-1: #0c192e;
+      --bg-2: #0b2538;
+      --surface: #0f172a;
       --surface-2: #1e293b;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #60a5fa;
-      --accent-2: #f472b6;
-      --accent-soft: rgba(96, 165, 250, 0.16);
-      --pink-bg: rgba(236, 72, 153, 0.14);
-      --pink-border: #f472b6;
-      --pink-pill-bg: rgba(244, 114, 182, 0.22);
-      --pink-pill-text: #fbcfe8;
-      --border: #263244;
-      --shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+      --accent: #3b82f6;
+      --accent-2: #38bdf8;
+      --accent-soft: rgba(59, 130, 246, 0.2);
+      --accent-border: #60a5fa;
+      --border: #334155;
+      --shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
     }
 
     * {
@@ -81,15 +75,14 @@
     }
 
     .logo-wrap {
-      position: relative;
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 999px;
       overflow: hidden;
       display: grid;
       place-items: center;
-      background: #dbeafe;
-      border: 2px solid var(--pink-border);
+      background: #e0f2fe;
+      border: 2px solid var(--accent-border);
       flex-shrink: 0;
     }
 
@@ -120,9 +113,10 @@
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), #ec4899);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #ffffff;
       border: none;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.24);
     }
 
     .container {
@@ -147,10 +141,10 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: var(--pink-pill-bg);
-      color: var(--pink-pill-text);
+      background: var(--accent-soft);
+      color: var(--accent);
       margin-bottom: 10px;
     }
 
@@ -196,13 +190,77 @@
       gap: 10px;
     }
 
+    .quick-pair-box {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--accent-border);
+    }
+
+    .quick-pair-box.open {
+      display: block;
+    }
+
+    .phone-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0 12px;
+    }
+
+    .url-input,
+    .idea-textarea,
+    .phone-input,
+    .code-select {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .code-select {
+      width: 108px;
+    }
+
+    .phone-input {
+      flex: 1 1 180px;
+      min-width: 0;
+    }
+
+    .pair-result {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1.5px solid var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .pair-result.show {
+      display: block;
+    }
+
+    .pair-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      margin: 6px 0;
+    }
+
     .preview-stage {
       width: 100%;
       min-height: 210px;
       max-height: 360px;
       border-radius: 16px;
       overflow: hidden;
-      background: #273449;
+      background: #1e3a8a;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -257,60 +315,9 @@
       display: flex;
     }
 
-    .url-input,
-    .idea-textarea,
-    .phone-input,
-    .code-select {
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.9rem;
-    }
-
     .url-input {
       flex: 1 1 200px;
       min-width: 0;
-    }
-
-    .phone-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
-
-    .code-select {
-      width: 105px;
-    }
-
-    .phone-input {
-      flex: 1 1 190px;
-      min-width: 0;
-    }
-
-    .pair-result {
-      display: none;
-      margin-top: 14px;
-      padding: 14px;
-      border-radius: 16px;
-      border: 1px solid var(--pink-border);
-      background: var(--pink-bg);
-    }
-
-    .pair-result.show {
-      display: block;
-    }
-
-    .pair-code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      color: var(--pink-pill-text);
-      margin: 6px 0;
     }
 
     .idea-textarea {
@@ -336,7 +343,7 @@
       padding: 18px;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
-      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.12s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.12s ease;
     }
 
     .plan-card:active {
@@ -344,21 +351,15 @@
     }
 
     .plan-card--vip {
-      background: var(--pink-bg);
-      border-color: var(--pink-border);
-      box-shadow: 0 10px 24px rgba(236, 72, 153, 0.14);
+      background: linear-gradient(180deg, var(--surface) 0%, var(--accent-soft) 100%);
+      border-color: rgba(37, 99, 235, 0.35);
     }
 
     .plan-card.selected {
-      border-color: var(--accent);
+      border-color: var(--accent-border);
+      border-width: 2px;
       background: var(--accent-soft);
-      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.18);
-    }
-
-    .plan-card--vip.selected {
-      border-color: var(--pink-border);
-      background: var(--pink-pill-bg);
-      box-shadow: 0 12px 26px rgba(236, 72, 153, 0.24);
+      box-shadow: 0 12px 28px rgba(29, 78, 216, 0.22);
     }
 
     .plan-head {
@@ -371,7 +372,7 @@
 
     .plan-title {
       font-weight: 800;
-      font-size: 1.04rem;
+      font-size: 1.05rem;
     }
 
     .cmd-code {
@@ -382,7 +383,7 @@
       border-radius: 8px;
       background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--pink-pill-text);
+      color: var(--accent);
     }
 
     .cmd-drawer {
@@ -416,8 +417,8 @@
     }
 
     .cmd-chip:hover {
-      border-color: var(--pink-border);
-      color: var(--pink-pill-text);
+      border-color: var(--accent-border);
+      color: var(--accent);
     }
 
     .plan-pill {
@@ -426,23 +427,15 @@
       letter-spacing: 0.04em;
       padding: 5px 11px;
       border-radius: 999px;
-      background: var(--accent-soft);
+      background: var(--surface);
+      border: 1px solid var(--border);
       color: var(--accent);
       white-space: nowrap;
     }
 
-    .plan-card--vip .plan-pill {
-      background: var(--pink-pill-bg);
-      color: var(--pink-pill-text);
-    }
-
     .plan-card.selected .plan-pill {
       background: var(--accent);
-      color: #ffffff;
-    }
-
-    .plan-card--vip.selected .plan-pill {
-      background: var(--pink-border);
+      border-color: var(--accent);
       color: #ffffff;
     }
 
@@ -509,8 +502,8 @@
     }
 
     .nav-btn.active {
-      color: var(--pink-pill-text);
-      background: var(--pink-pill-bg);
+      color: var(--accent);
+      background: var(--accent-soft);
     }
 
     .toast {
@@ -538,17 +531,37 @@
   <header class="topbar">
     <div class="brand">
       <div class="logo-wrap" title="Miku Nakano">
-        <svg class="logo-svg" viewBox="0 0 64 64" role="img" aria-label="Miku Nakano">
-          <rect width="64" height="64" fill="#dbeafe" />
-          <path d="M12 24 C12 10, 52 10, 52 24 L56 54 L42 54 L39 36 L25 36 L22 54 L8 54 Z" fill="#6d4c41" />
-          <circle cx="32" cy="30" r="15" fill="#fde2d2" />
-          <path d="M17 26 C19 14, 45 14, 47 26 C42 22, 36 22, 32 27 C28 22, 22 22, 17 26 Z" fill="#6d4c41" />
-          <circle cx="27" cy="31" r="2.2" fill="#1e3a8a" />
-          <circle cx="37" cy="31" r="2.2" fill="#1e3a8a" />
-          <path d="M29 37 Q32 39 35 37" stroke="#9d174d" stroke-width="1.8" fill="none" stroke-linecap="round" />
-          <rect x="11" y="21" width="7" height="16" rx="3.5" fill="#38bdf8" />
-          <rect x="46" y="21" width="7" height="16" rx="3.5" fill="#38bdf8" />
-          <path d="M14 21 Q32 8 50 21" stroke="#0284c7" stroke-width="3.5" fill="none" />
+        <svg class="logo-svg" viewBox="0 0 80 80" role="img" aria-label="Miku Nakano">
+          <defs>
+            <linearGradient id="mikuHair" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8d5846" />
+              <stop offset="100%" stop-color="#5c362a" />
+            </linearGradient>
+            <linearGradient id="mikuHeadset" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" />
+              <stop offset="100%" stop-color="#1d4ed8" />
+            </linearGradient>
+          </defs>
+          <rect width="80" height="80" fill="#e0f2fe" />
+          <path d="M16 32 C14 50, 16 66, 20 76 L60 76 C64 66, 66 50, 64 32 C62 14, 18 14, 16 32 Z" fill="url(#mikuHair)" />
+          <path d="M24 58 L56 58 L62 80 L18 80 Z" fill="#1e3a8a" />
+          <path d="M34 58 L46 58 L43 68 L37 68 Z" fill="#f8fafc" />
+          <path d="M23 36 C23 22, 57 22, 57 36 C57 50, 49 58, 40 58 C31 58, 23 50, 23 36 Z" fill="#ffe6d5" />
+          <path d="M22 35 C24 20, 56 20, 58 35 C53 29, 47 28, 43 39 L40 31 L37 40 C33 29, 27 30, 22 35 Z" fill="url(#mikuHair)" />
+          <path d="M22 34 L20 52 L27 50 L27 36 Z" fill="url(#mikuHair)" />
+          <path d="M58 34 L60 52 L53 50 L53 36 Z" fill="url(#mikuHair)" />
+          <ellipse cx="33" cy="42" rx="3.2" ry="4.2" fill="#1e293b" />
+          <ellipse cx="47" cy="42" rx="3.2" ry="4.2" fill="#1e293b" />
+          <circle cx="32" cy="40.5" r="1.3" fill="#ffffff" />
+          <circle cx="46" cy="40.5" r="1.3" fill="#ffffff" />
+          <ellipse cx="28.5" cy="46.5" rx="2.8" ry="1.5" fill="#fda4af" opacity="0.65" />
+          <ellipse cx="51.5" cy="46.5" rx="2.8" ry="1.5" fill="#fda4af" opacity="0.65" />
+          <path d="M37.5 49.5 Q40 51.5 42.5 49.5" stroke="#9f1239" stroke-width="1.7" fill="none" stroke-linecap="round" />
+          <rect x="13" y="27" width="8" height="20" rx="4" fill="url(#mikuHeadset)" />
+          <rect x="59" y="27" width="8" height="20" rx="4" fill="url(#mikuHeadset)" />
+          <rect x="15.5" y="31" width="3" height="12" rx="1.5" fill="#bae6fd" />
+          <rect x="61.5" y="31" width="3" height="12" rx="1.5" fill="#bae6fd" />
+          <path d="M17 27 C22 10, 58 10, 63 27" stroke="#1d4ed8" stroke-width="4.2" fill="none" stroke-linecap="round" />
         </svg>
       </div>
       <span>Miku Nakano</span>
@@ -573,9 +586,42 @@
           <button class="btn" id="accountBtn" type="button">Cuenta</button>
         </div>
         <div class="action-row">
-          <button class="btn btn-primary" id="linkBtn" type="button">Vincular WhatsApp →</button>
+          <button class="btn btn-primary" id="quickCodeBtn" type="button">Código de 8 dígitos →</button>
           <button class="btn" id="commandsBtn" type="button">Ver comandos</button>
           <a class="btn" href="https://www.tiktok.com/@amane_nakano" target="_blank" rel="noopener noreferrer">TikTok @Amane_nakano</a>
+        </div>
+
+        <div class="quick-pair-box open" id="quickPairBox">
+          <div class="guest-title">Vincular con código de 8 dígitos</div>
+          <div class="guest-sub">Escribe tu número y genera al instante tu código de 8 dígitos para activar el bot.</div>
+          <form id="homePairForm">
+            <div class="phone-row">
+              <select id="homeCountryCode" class="code-select" aria-label="Código de país en inicio">
+                <option value="+52">+52 MX</option>
+                <option value="+1">+1 US/CA</option>
+                <option value="+57">+57 CO</option>
+                <option value="+51">+51 PE</option>
+                <option value="+56">+56 CL</option>
+                <option value="+54">+54 AR</option>
+              </select>
+              <input
+                id="homePhoneInput"
+                class="phone-input"
+                type="tel"
+                placeholder="Ej. 6311234567"
+                aria-label="Número de teléfono en inicio"
+              />
+              <button class="btn btn-primary" type="submit">Generar 8 dígitos</button>
+            </div>
+          </form>
+          <div class="pair-result" id="homePairResult">
+            <div class="guest-sub" style="margin-bottom:2px;" id="homePairPhoneLabel">Código de vinculación (8 dígitos):</div>
+            <div class="pair-code" id="homePairCodeValue">48291037</div>
+            <div class="action-row" style="margin-top:8px;">
+              <button class="btn" id="copyHomeCodeBtn" type="button">Copiar código</button>
+              <button class="btn" id="openFullLinkBtn" type="button">Ir a Vincular</button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -603,7 +649,7 @@
       <div class="card">
         <span class="status-pill">Planes de acceso</span>
         <h2>Elige tu plan</h2>
-        <p class="desc">Selecciona un plan para previsualizar o preparar tu vinculación en el panel.</p>
+        <p class="desc">Toca un plan para marcarlo como activo y preparar tu vinculación.</p>
 
         <div class="plans-grid">
           <button class="plan-card" type="button" data-plan="Plan Básico · 0 pesos">
@@ -638,8 +684,8 @@
     <section class="section-view" id="view-vincular">
       <div class="card">
         <span class="status-pill">Vincular por número</span>
-        <h2>Activar bot con número de teléfono</h2>
-        <p class="desc">Ingresa tu número con código de país para generar tu código de vinculación y activar Miku Nakano Bot en WhatsApp.</p>
+        <h2>Activar bot con código de 8 dígitos</h2>
+        <p class="desc">Ingresa tu número con código de país para generar tu código de 8 dígitos y activar Miku Nakano Bot en WhatsApp.</p>
 
         <form id="pairForm">
           <div class="phone-row">
@@ -660,15 +706,15 @@
             />
           </div>
           <div class="action-row">
-            <button class="btn btn-primary" type="submit">Activar y generar código</button>
+            <button class="btn btn-primary" type="submit">Generar código de 8 dígitos</button>
           </div>
         </form>
 
         <div class="pair-result" id="pairResult">
           <div class="guest-title" id="pairPhoneLabel">Número preparado</div>
-          <div class="pair-code" id="pairCodeValue">MIKU-8492</div>
-          <div class="guest-sub" style="margin-bottom:0;" id="pairStatusNote">
-            Código de prueba generado en el panel. Conecta tu servidor de WhatsApp para vincularlo en tiempo real.
+          <div class="pair-code" id="pairCodeValue">48291037</div>
+          <div class="guest-sub" style="margin-bottom:0;">
+            Código de 8 dígitos generado en el panel. Conecta tu servidor de WhatsApp para vincularlo en tiempo real.
           </div>
         </div>
       </div>
@@ -678,7 +724,7 @@
       <div class="card">
         <span class="status-pill">Catálogo interactivo</span>
         <h2>Comandos de Miku Nakano Bot</h2>
-        <p class="desc">Toca cualquier sección para abrir sus comandos y toca un comando para copiarlo o probarlo.</p>
+        <p class="desc">Toca cualquier sección para abrir sus comandos y toca un comando para copiarlo.</p>
 
         <div class="plans-grid">
           <button class="plan-card" type="button" data-accordion="true">
@@ -790,6 +836,21 @@
         }, 2200);
       }
 
+      function makeEightDigitCode() {
+        var out = "";
+        for (var i = 0; i < 8; i++) {
+          out += Math.floor(Math.random() * 10);
+        }
+        return out;
+      }
+
+      function copyText(text, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+        showToast(okMsg);
+      }
+
       var themeBtn = document.getElementById("themeBtn");
       if (themeBtn) {
         themeBtn.addEventListener("click", function () {
@@ -797,6 +858,51 @@
           var next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
           html.setAttribute("data-theme", next);
           showToast(next === "dark" ? "Tema oscuro activado" : "Tema claro activado");
+        });
+      }
+
+      var quickCodeBtn = document.getElementById("quickCodeBtn");
+      var quickPairBox = document.getElementById("quickPairBox");
+      var homePhoneInput = document.getElementById("homePhoneInput");
+      if (quickCodeBtn && quickPairBox) {
+        quickCodeBtn.addEventListener("click", function () {
+          quickPairBox.classList.add("open");
+          quickPairBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          if (homePhoneInput) homePhoneInput.focus();
+        });
+      }
+
+      var homePairForm = document.getElementById("homePairForm");
+      var homeCountryCode = document.getElementById("homeCountryCode");
+      var homePairResult = document.getElementById("homePairResult");
+      var homePairPhoneLabel = document.getElementById("homePairPhoneLabel");
+      var homePairCodeValue = document.getElementById("homePairCodeValue");
+      var copyHomeCodeBtn = document.getElementById("copyHomeCodeBtn");
+
+      if (homePairForm && homePhoneInput && homePairResult) {
+        homePairForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var digits = homePhoneInput.value.replace(/\D/g, "");
+          if (digits.length < 7) {
+            showToast("Ingresa un número de teléfono válido");
+            return;
+          }
+          var code8 = makeEightDigitCode();
+          var prefix = homeCountryCode ? homeCountryCode.value : "+52";
+          if (homePairPhoneLabel) {
+            homePairPhoneLabel.textContent = "Código de 8 dígitos para " + prefix + " " + digits + ":";
+          }
+          if (homePairCodeValue) {
+            homePairCodeValue.textContent = code8;
+          }
+          homePairResult.classList.add("show");
+          showToast("Código de 8 dígitos generado");
+        });
+      }
+
+      if (copyHomeCodeBtn && homePairCodeValue) {
+        copyHomeCodeBtn.addEventListener("click", function () {
+          copyText(homePairCodeValue.textContent.trim(), "Código de 8 dígitos copiado");
         });
       }
 
@@ -844,12 +950,20 @@
         card.addEventListener("click", function () {
           var selected = card.getAttribute("data-plan");
           planCards.forEach(function (c) {
-            c.classList.toggle("selected", c === card);
+            var active = c === card;
+            c.classList.toggle("selected", active);
+            var pill = c.querySelector(".plan-pill");
+            if (pill) {
+              if (!pill.getAttribute("data-orig")) {
+                pill.setAttribute("data-orig", pill.textContent);
+              }
+              pill.textContent = active ? "✓ SELECCIONADO" : pill.getAttribute("data-orig");
+            }
           });
           if (planStatus) {
             planStatus.textContent = "Plan seleccionado: " + selected;
           }
-          showToast("Seleccionaste: " + selected);
+          showToast("Plan activo: " + selected);
         });
       });
 
@@ -869,15 +983,15 @@
             return;
           }
           var prefix = countryCode ? countryCode.value : "+52";
-          var randomNum = Math.floor(1000 + Math.random() * 9000);
+          var code8 = makeEightDigitCode();
           if (pairPhoneLabel) {
-            pairPhoneLabel.textContent = "Número listo para activar: " + prefix + " " + digits;
+            pairPhoneLabel.textContent = "Número preparado: " + prefix + " " + digits;
           }
           if (pairCodeValue) {
-            pairCodeValue.textContent = "MIKU-" + randomNum;
+            pairCodeValue.textContent = code8;
           }
           pairResult.classList.add("show");
-          showToast("Código de vinculación generado");
+          showToast("Código de 8 dígitos generado");
         });
       }
 
@@ -888,10 +1002,7 @@
           if (chip) {
             e.stopPropagation();
             var cmdText = chip.getAttribute("data-cmd") || chip.textContent;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(cmdText).catch(function () {});
-            }
-            showToast("Comando " + cmdText + " copiado");
+            copyText(cmdText, "Comando " + cmdText + " copiado");
             return;
           }
           var isOpen = card.classList.toggle("open");
@@ -969,9 +1080,12 @@
         });
       });
 
-      document.getElementById("linkBtn").addEventListener("click", function () {
-        openView("view-vincular");
-      });
+      var openFullLinkBtn = document.getElementById("openFullLinkBtn");
+      if (openFullLinkBtn) {
+        openFullLinkBtn.addEventListener("click", function () {
+          openView("view-vincular");
+        });
+      }
       document.getElementById("commandsBtn").addEventListener("click", function () {
         openView("view-comandos");
       });
