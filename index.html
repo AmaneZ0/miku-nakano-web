@@ -117,7 +117,7 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      padding: 8px 14px;
+      padding: 9px 15px;
       border-radius: 999px;
       font-size: 0.88rem;
       font-weight: 600;
@@ -125,6 +125,7 @@
       text-decoration: none;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
     }
 
@@ -176,7 +177,7 @@
 
     .desc {
       color: var(--muted);
-      line-height: 1.5;
+      line-height: 1.55;
       margin-bottom: 14px;
       font-size: 0.94rem;
     }
@@ -217,32 +218,39 @@
 
     .phone-row {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
-      margin: 10px 0 12px;
+      margin: 12px 0;
     }
 
     .url-input,
     .idea-textarea,
-    .phone-input,
-    .code-select,
+    .phone-input-lg,
+    .code-select-lg,
     .modal-input {
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.9rem;
     }
 
-    .code-select {
-      width: 108px;
+    .code-select-lg {
+      width: 118px;
+      min-height: 50px;
+      padding: 10px 12px;
+      font-size: 0.96rem;
+      font-weight: 600;
     }
 
-    .phone-input {
-      flex: 1 1 180px;
+    .phone-input-lg {
+      flex: 1 1 220px;
       min-width: 0;
+      min-height: 52px;
+      padding: 12px 14px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
     }
 
     .pair-result {
@@ -260,11 +268,67 @@
 
     .pair-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 800;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.22em;
       color: var(--accent);
       margin: 6px 0;
+    }
+
+    .servers-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .servers-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .server-box {
+      text-align: left;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 16px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .server-box.selected {
+      border-color: var(--accent-border);
+      border-width: 2px;
+      background: var(--accent-soft);
+      box-shadow: 0 10px 22px rgba(29, 78, 216, 0.16);
+    }
+
+    .server-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .server-name {
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .server-cap {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .server-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
     }
 
     .preview-stage {
@@ -331,6 +395,8 @@
     .url-input {
       flex: 1 1 200px;
       min-width: 0;
+      padding: 10px 12px;
+      font-size: 0.9rem;
     }
 
     .idea-textarea {
@@ -338,6 +404,8 @@
       min-height: 92px;
       resize: vertical;
       margin-bottom: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
     }
 
     .plans-grid {
@@ -523,7 +591,7 @@
       position: fixed;
       inset: 0;
       z-index: 40;
-      background: rgba(15, 23, 42, 0.58);
+      background: rgba(15, 23, 42, 0.62);
       display: none;
       align-items: center;
       justify-content: center;
@@ -536,17 +604,78 @@
 
     .modal-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 20px;
+      border-radius: 24px;
+      padding: 22px;
       box-shadow: var(--shadow);
+    }
+
+    .account-list {
+      display: grid;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .account-choice {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .account-choice:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .acc-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .acc-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .acc-mail {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .add-account-box {
+      display: none;
+      margin-top: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .add-account-box.open {
+      display: block;
     }
 
     .modal-input {
       width: 100%;
-      margin-bottom: 12px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
     }
 
     .toast {
@@ -600,8 +729,12 @@
         </p>
         <div class="guest-box">
           <div class="guest-title" id="userGreeting">Hola, Invitado</div>
-          <div class="guest-sub" id="planStatus">Inicia sesión para elegir un plan o generar tu código de 8 dígitos.</div>
-          <button class="btn" id="accountBtn" type="button">Cuenta</button>
+          <div class="guest-sub" id="userAccountSub">Sin sesión iniciada · Toca Iniciar sesión para elegir una cuenta o agregar otra.</div>
+          <div class="guest-sub" id="planStatus" style="margin-bottom:10px;">Plan: ninguno seleccionado · Servidor: Servidor 1 (máx. 2,000 personas)</div>
+          <div class="action-row">
+            <button class="btn" id="accountBtn" type="button">Cuenta</button>
+            <button class="btn" id="logoutBtn" type="button" style="display:none;">Cerrar sesión</button>
+          </div>
         </div>
         <div class="action-row">
           <button class="btn btn-primary" id="quickCodeBtn" type="button">Código de 8 dígitos →</button>
@@ -611,10 +744,10 @@
 
         <div class="quick-pair-box" id="quickPairBox">
           <div class="guest-title">Vincular con código de 8 dígitos</div>
-          <div class="guest-sub">Escribe tu número para generar tu código de 8 dígitos (requiere sesión iniciada).</div>
+          <div class="guest-sub">Ingresa tu número completo para generar tu código de 8 dígitos (requiere sesión iniciada).</div>
           <form id="homePairForm">
             <div class="phone-row">
-              <select id="homeCountryCode" class="code-select" aria-label="Código de país en inicio">
+              <select id="homeCountryCode" class="code-select-lg" aria-label="Código de país en inicio">
                 <option value="+52">+52 MX</option>
                 <option value="+1">+1 US/CA</option>
                 <option value="+57">+57 CO</option>
@@ -624,13 +757,13 @@
               </select>
               <input
                 id="homePhoneInput"
-                class="phone-input"
+                class="phone-input-lg"
                 type="tel"
                 placeholder="Ej. 6311234567"
                 aria-label="Número de teléfono en inicio"
               />
-              <button class="btn btn-primary" type="submit">Generar 8 dígitos</button>
             </div>
+            <button class="btn btn-primary" type="submit">Generar código de 8 dígitos</button>
           </form>
           <div class="pair-result" id="homePairResult">
             <div class="guest-sub" style="margin-bottom:2px;" id="homePairPhoneLabel">Código de vinculación (8 dígitos):</div>
@@ -640,6 +773,50 @@
               <button class="btn" id="openFullLinkBtn" type="button">Ir a Vincular</button>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="status-pill">Servidores activos</span>
+        <h2>Servidores disponibles</h2>
+        <p class="desc">Selecciona el servidor en el que deseas preparar tu sesión del bot.</p>
+
+        <div class="servers-grid">
+          <button class="server-box selected" type="button" data-server="Servidor 1 · máx. 2,000 personas">
+            <div class="server-top">
+              <span class="server-name">Servidor 1</span>
+              <span class="plan-pill">ACTIVO</span>
+            </div>
+            <div class="server-cap">Máx. 2,000 personas</div>
+            <div class="server-meta">Capacidad alta · Sesiones WhatsApp</div>
+          </button>
+
+          <button class="server-box" type="button" data-server="Servidor 2 · máx. 1,500 personas">
+            <div class="server-top">
+              <span class="server-name">Servidor 2</span>
+              <span class="plan-pill">DISPONIBLE</span>
+            </div>
+            <div class="server-cap">Máx. 1,500 personas</div>
+            <div class="server-meta">Respaldo estable · Baja latencia</div>
+          </button>
+
+          <button class="server-box" type="button" data-server="Servidor 3 · máx. 1,000 personas">
+            <div class="server-top">
+              <span class="server-name">Servidor 3</span>
+              <span class="plan-pill">DISPONIBLE</span>
+            </div>
+            <div class="server-cap">Máx. 1,000 personas</div>
+            <div class="server-meta">Pruebas y grupos activos</div>
+          </button>
+
+          <button class="server-box" type="button" data-server="Servidor 4 · máx. 500 personas">
+            <div class="server-top">
+              <span class="server-name">Servidor 4</span>
+              <span class="plan-pill">DISPONIBLE</span>
+            </div>
+            <div class="server-cap">Máx. 500 personas</div>
+            <div class="server-meta">Canal dedicado · Beta</div>
+          </button>
         </div>
       </div>
 
@@ -667,7 +844,7 @@
       <div class="card">
         <span class="status-pill">Planes de acceso</span>
         <h2>Elige tu plan</h2>
-        <p class="desc">Toca un plan para seleccionarlo (si no iniciaste sesión, te pedirá iniciar sesión primero).</p>
+        <p class="desc">Toca un plan para seleccionarlo (si no iniciaste sesión, te pedirá elegir o agregar una cuenta primero).</p>
 
         <div class="plans-grid">
           <button class="plan-card" type="button" data-plan="Plan Básico · 0 pesos">
@@ -697,6 +874,26 @@
           </button>
         </div>
       </div>
+
+      <div class="card">
+        <span class="status-pill">Información</span>
+        <h2>¡Hola, comunidad de Miku Nakano Bot!</h2>
+        <p class="desc">
+          Bienvenidos al panel web en desarrollo administrado por Amane. Puedes elegir plan, revisar los servidores disponibles, generar tu código de vinculación de 8 dígitos y consultar los comandos del bot.
+        </p>
+        <p class="desc" style="margin-bottom:14px;">
+          No olvides seguir el canal oficial para enterarte de novedades, cambios de servidores y próximas actualizaciones de la beta.
+        </p>
+        <div class="action-row">
+          <a
+            class="btn btn-primary"
+            href="https://www.tiktok.com/@amane_nakano"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Seguir canal oficial</a>
+          <button class="btn" id="infoIdeasBtn" type="button">Enviar idea para la beta</button>
+        </div>
+      </div>
     </section>
 
     <section class="section-view" id="view-vincular">
@@ -707,7 +904,7 @@
 
         <form id="pairForm">
           <div class="phone-row">
-            <select id="countryCode" class="code-select" aria-label="Código de país">
+            <select id="countryCode" class="code-select-lg" aria-label="Código de país">
               <option value="+52">+52 MX</option>
               <option value="+1">+1 US/CA</option>
               <option value="+57">+57 CO</option>
@@ -717,7 +914,7 @@
             </select>
             <input
               id="phoneInput"
-              class="phone-input"
+              class="phone-input-lg"
               type="tel"
               placeholder="Ej. 6311234567"
               aria-label="Número de teléfono"
@@ -839,22 +1036,35 @@
 
   <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
     <div class="modal-card">
-      <span class="status-pill">Acceso requerido</span>
-      <h2 id="loginModalTitle">Iniciar sesión</h2>
-      <p class="desc">Inicia sesión para poder seleccionar un plan o vincular tu número con código de 8 dígitos.</p>
-      <form id="loginForm">
+      <span class="status-pill">Cuentas del panel</span>
+      <h2 id="loginModalTitle">Elegir una cuenta</h2>
+      <p class="desc">Selecciona una cuenta para continuar o agrega otra cuenta.</p>
+
+      <div class="account-list" id="accountList"></div>
+
+      <button class="btn" id="toggleAddAccountBtn" type="button" style="width:100%;">+ Agregar otra cuenta</button>
+
+      <form class="add-account-box" id="addAccountForm">
         <input
-          id="loginUserInput"
+          id="newAccName"
           class="modal-input"
           type="text"
-          placeholder="Tu nombre o correo (ej. Amane)"
-          aria-label="Tu nombre o correo"
+          placeholder="Nombre de la cuenta (ej. Amane)"
+          aria-label="Nombre de la cuenta"
         />
-        <div class="action-row">
-          <button class="btn btn-primary" type="submit">Entrar ahora</button>
-          <button class="btn" id="closeLoginModalBtn" type="button">Cancelar</button>
-        </div>
+        <input
+          id="newAccEmail"
+          class="modal-input"
+          type="email"
+          placeholder="Correo electrónico (ej. usuario@correo.com)"
+          aria-label="Correo electrónico"
+        />
+        <button class="btn btn-primary" type="submit" style="width:100%;">Guardar y entrar</button>
       </form>
+
+      <div class="action-row" style="margin-top:12px;">
+        <button class="btn" id="closeLoginModalBtn" type="button" style="width:100%;">Cerrar</button>
+      </div>
     </div>
   </div>
 
@@ -862,8 +1072,30 @@
 
   <script>
     (function () {
-      var isLoggedIn = false;
-      var currentUserName = "Invitado";
+      var accountsStorageKey = "miku_panel_accounts_v1";
+      var defaultAccounts = [
+        { name: "Amane", email: "amane.nakano@panel.local" },
+        { name: "Invitado VIP", email: "vip.prueba@panel.local" }
+      ];
+
+      function getAccounts() {
+        try {
+          var raw = JSON.parse(localStorage.getItem(accountsStorageKey) || "null");
+          if (Array.isArray(raw) && raw.length > 0) return raw;
+        } catch (e) {}
+        return defaultAccounts.slice();
+      }
+
+      function saveAccounts(list) {
+        try {
+          localStorage.setItem(accountsStorageKey, JSON.stringify(list));
+        } catch (e) {}
+      }
+
+      var accounts = getAccounts();
+      var activeAccount = null;
+      var selectedPlan = null;
+      var selectedServer = "Servidor 1 · máx. 2,000 personas";
       var pendingAction = null;
 
       var toastEl = document.getElementById("toast");
@@ -897,41 +1129,92 @@
       }
 
       var loginBtn = document.getElementById("loginBtn");
+      var logoutBtn = document.getElementById("logoutBtn");
       var loginModal = document.getElementById("loginModal");
-      var loginForm = document.getElementById("loginForm");
-      var loginUserInput = document.getElementById("loginUserInput");
+      var accountListEl = document.getElementById("accountList");
+      var toggleAddAccountBtn = document.getElementById("toggleAddAccountBtn");
+      var addAccountForm = document.getElementById("addAccountForm");
+      var newAccName = document.getElementById("newAccName");
+      var newAccEmail = document.getElementById("newAccEmail");
       var closeLoginModalBtn = document.getElementById("closeLoginModalBtn");
       var userGreeting = document.getElementById("userGreeting");
+      var userAccountSub = document.getElementById("userAccountSub");
+      var planStatus = document.getElementById("planStatus");
+
+      function refreshStatusLine() {
+        if (!planStatus) return;
+        var planText = selectedPlan ? selectedPlan : "ninguno seleccionado";
+        planStatus.textContent = "Plan: " + planText + " · Servidor: " + selectedServer;
+      }
 
       function updateSessionUI() {
-        if (userGreeting) {
-          userGreeting.textContent = isLoggedIn ? "Hola, " + currentUserName : "Hola, Invitado";
+        if (activeAccount) {
+          if (userGreeting) userGreeting.textContent = "Hola, " + activeAccount.name;
+          if (userAccountSub) userAccountSub.textContent = "Sesión activa · " + activeAccount.email;
+          if (loginBtn) loginBtn.textContent = activeAccount.name;
+          if (logoutBtn) logoutBtn.style.display = "inline-flex";
+        } else {
+          if (userGreeting) userGreeting.textContent = "Hola, Invitado";
+          if (userAccountSub) userAccountSub.textContent = "Sin sesión iniciada · Toca Iniciar sesión para elegir una cuenta o agregar otra.";
+          if (loginBtn) loginBtn.textContent = "Iniciar sesión";
+          if (logoutBtn) logoutBtn.style.display = "none";
         }
-        if (loginBtn) {
-          loginBtn.textContent = isLoggedIn ? "Sesión activa" : "Iniciar sesión";
-        }
+        refreshStatusLine();
+      }
+
+      function renderAccountChoices() {
+        if (!accountListEl) return;
+        accountListEl.innerHTML = "";
+        accounts.forEach(function (acc) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "account-choice";
+
+          var av = document.createElement("span");
+          av.className = "acc-avatar";
+          av.textContent = (acc.name || "U").charAt(0).toUpperCase();
+
+          var info = document.createElement("span");
+          var nm = document.createElement("div");
+          nm.className = "acc-name";
+          nm.textContent = acc.name;
+          var ml = document.createElement("div");
+          ml.className = "acc-mail";
+          ml.textContent = acc.email;
+
+          info.appendChild(nm);
+          info.appendChild(ml);
+          btn.appendChild(av);
+          btn.appendChild(info);
+
+          btn.addEventListener("click", function () {
+            activeAccount = acc;
+            updateSessionUI();
+            var runAfter = pendingAction;
+            closeLoginModal();
+            showToast("Sesión iniciada como " + acc.name);
+            if (runAfter) runAfter();
+          });
+
+          accountListEl.appendChild(btn);
+        });
       }
 
       function openLoginModal(afterLoginFn) {
         pendingAction = typeof afterLoginFn === "function" ? afterLoginFn : null;
-        if (loginModal) {
-          loginModal.classList.add("open");
-          if (loginUserInput) {
-            setTimeout(function () { loginUserInput.focus(); }, 50);
-          }
-        }
-        showToast("Primero inicia sesión para continuar");
+        renderAccountChoices();
+        if (addAccountForm) addAccountForm.classList.remove("open");
+        if (loginModal) loginModal.classList.add("open");
+        showToast("Elige o agrega una cuenta para continuar");
       }
 
       function closeLoginModal() {
         pendingAction = null;
-        if (loginModal) {
-          loginModal.classList.remove("open");
-        }
+        if (loginModal) loginModal.classList.remove("open");
       }
 
       function requireSession(fn) {
-        if (isLoggedIn) {
+        if (activeAccount) {
           fn();
           return;
         }
@@ -940,11 +1223,47 @@
 
       if (loginBtn) {
         loginBtn.addEventListener("click", function () {
-          if (isLoggedIn) {
-            showToast("Sesión iniciada como " + currentUserName);
+          openLoginModal(null);
+        });
+      }
+
+      if (logoutBtn) {
+        logoutBtn.addEventListener("click", function () {
+          activeAccount = null;
+          updateSessionUI();
+          showToast("Sesión cerrada");
+        });
+      }
+
+      if (toggleAddAccountBtn && addAccountForm) {
+        toggleAddAccountBtn.addEventListener("click", function () {
+          addAccountForm.classList.toggle("open");
+          if (newAccName) newAccName.focus();
+        });
+      }
+
+      if (addAccountForm) {
+        addAccountForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var nmVal = newAccName ? newAccName.value.trim() : "";
+          var emVal = newAccEmail ? newAccEmail.value.trim() : "";
+          if (!nmVal && !emVal) {
+            showToast("Escribe un nombre o correo para la cuenta");
             return;
           }
-          openLoginModal(null);
+          var finalName = nmVal || emVal.split("@")[0] || "Usuario";
+          var finalEmail = emVal || (finalName.toLowerCase().replace(/\s+/g, ".") + "@panel.local");
+          var created = { name: finalName, email: finalEmail };
+          accounts.unshift(created);
+          saveAccounts(accounts);
+          activeAccount = created;
+          if (newAccName) newAccName.value = "";
+          if (newAccEmail) newAccEmail.value = "";
+          updateSessionUI();
+          var runAfter = pendingAction;
+          closeLoginModal();
+          showToast("Cuenta agregada: " + created.name);
+          if (runAfter) runAfter();
         });
       }
 
@@ -954,27 +1273,24 @@
 
       if (loginModal) {
         loginModal.addEventListener("click", function (e) {
-          if (e.target === loginModal) {
-            closeLoginModal();
-          }
+          if (e.target === loginModal) closeLoginModal();
         });
       }
 
-      if (loginForm) {
-        loginForm.addEventListener("submit", function (e) {
-          e.preventDefault();
-          var typed = loginUserInput ? loginUserInput.value.trim() : "";
-          currentUserName = typed || "Usuario";
-          isLoggedIn = true;
-          updateSessionUI();
-          var runAfter = pendingAction;
-          closeLoginModal();
-          showToast("Sesión iniciada como " + currentUserName);
-          if (runAfter) {
-            runAfter();
-          }
+      var serverBoxes = document.querySelectorAll(".server-box[data-server]");
+      serverBoxes.forEach(function (box) {
+        box.addEventListener("click", function () {
+          selectedServer = box.getAttribute("data-server");
+          serverBoxes.forEach(function (b) {
+            var active = b === box;
+            b.classList.toggle("selected", active);
+            var pill = b.querySelector(".plan-pill");
+            if (pill) pill.textContent = active ? "ACTIVO" : "DISPONIBLE";
+          });
+          refreshStatusLine();
+          showToast("Seleccionaste: " + selectedServer);
         });
-      }
+      });
 
       function makeEightDigitCode() {
         var out = "";
@@ -1040,7 +1356,7 @@
 
       if (homePairForm && homePhoneInput) {
         homePhoneInput.addEventListener("focus", function () {
-          if (!isLoggedIn) {
+          if (!activeAccount) {
             homePhoneInput.blur();
             openLoginModal(function () {
               setTimeout(function () { homePhoneInput.focus(); }, 80);
@@ -1097,10 +1413,9 @@
       }
 
       var planCards = document.querySelectorAll(".plan-card[data-plan]");
-      var planStatus = document.getElementById("planStatus");
 
       function selectPlanCard(card) {
-        var selected = card.getAttribute("data-plan");
+        selectedPlan = card.getAttribute("data-plan");
         planCards.forEach(function (c) {
           var active = c === card;
           c.classList.toggle("selected", active);
@@ -1112,10 +1427,8 @@
             pill.textContent = active ? "✓ SELECCIONADO" : pill.getAttribute("data-orig");
           }
         });
-        if (planStatus) {
-          planStatus.textContent = "Plan seleccionado: " + selected;
-        }
-        showToast("Plan activo: " + selected);
+        refreshStatusLine();
+        showToast("Plan activo: " + selectedPlan);
       }
 
       planCards.forEach(function (card) {
@@ -1139,8 +1452,8 @@
           showToast("Ingresa un número de teléfono válido");
           return;
         }
-        var prefix = countryCode ? countryCode.value : "+52";
         var code8 = makeEightDigitCode();
+        var prefix = countryCode ? countryCode.value : "+52";
         if (pairPhoneLabel) {
           pairPhoneLabel.textContent = "Número preparado: " + prefix + " " + digits;
         }
@@ -1155,7 +1468,7 @@
 
       if (pairForm && phoneInput) {
         phoneInput.addEventListener("focus", function () {
-          if (!isLoggedIn) {
+          if (!activeAccount) {
             phoneInput.blur();
             openLoginModal(function () {
               setTimeout(function () { phoneInput.focus(); }, 80);
@@ -1259,16 +1572,20 @@
           openView("view-vincular");
         });
       }
+      var infoIdeasBtn = document.getElementById("infoIdeasBtn");
+      if (infoIdeasBtn) {
+        infoIdeasBtn.addEventListener("click", function () {
+          openView("view-ideas");
+        });
+      }
       document.getElementById("commandsBtn").addEventListener("click", function () {
         openView("view-comandos");
       });
       document.getElementById("accountBtn").addEventListener("click", function () {
-        if (!isLoggedIn) {
-          openLoginModal(null);
-          return;
-        }
-        showToast("Cuenta activa: " + currentUserName);
+        openLoginModal(null);
       });
+
+      updateSessionUI();
     })();
   </script>
 </body>
