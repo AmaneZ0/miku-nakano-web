@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Miku Nakano Bot · Panel Web</title>
+  <title>Miku Nakano · Panel Web</title>
   <style>
     :root {
       --bg-1: #eef4ff;
@@ -31,11 +31,7 @@
       --shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -61,13 +57,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1rem;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1rem; }
 
     .logo-badge {
       width: 34px;
@@ -80,10 +70,7 @@
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
     }
 
-    .top-actions {
-      display: flex;
-      gap: 8px;
-    }
+    .top-actions { display: flex; gap: 8px; }
 
     .btn {
       border: 1px solid var(--border);
@@ -106,13 +93,7 @@
       border: none;
     }
 
-    .container {
-      max-width: 780px;
-      margin: 18px auto;
-      padding: 0 14px;
-      display: grid;
-      gap: 16px;
-    }
+    .container { max-width: 780px; margin: 18px auto; padding: 0 14px; display: grid; gap: 16px; }
 
     .card {
       background: var(--surface);
@@ -135,17 +116,9 @@
       margin-bottom: 10px;
     }
 
-    h1 {
-      font-size: 1.7rem;
-      margin-bottom: 8px;
-    }
+    h1 { font-size: 1.7rem; margin-bottom: 8px; }
 
-    .desc {
-      color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: 14px;
-      font-size: 0.95rem;
-    }
+    .desc { color: var(--muted); line-height: 1.5; margin-bottom: 14px; font-size: 0.95rem; }
 
     .guest-box {
       background: var(--surface-2);
@@ -155,35 +128,25 @@
       margin-bottom: 16px;
     }
 
-    .guest-title {
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
+    .guest-title { font-weight: 700; margin-bottom: 4px; }
+    .guest-sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 10px; }
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    .guest-sub {
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-bottom: 10px;
-    }
-
-    .action-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    /* Banner limpio solo con la imagen de fondo, sin textos encima */
-    .miku-banner {
+    .miku-banner-wrap {
       width: 100%;
-      aspect-ratio: 16 / 9;
-      min-height: 220px;
       border-radius: 18px;
-      background-image: url("./b99283015d617570ad096745ab12cf08.jpg");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+      overflow: hidden;
       border: 1px solid var(--border);
       margin-bottom: 12px;
+      background: var(--surface-2);
+    }
+
+    .miku-banner-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: cover;
     }
 
     .banner-footer {
@@ -196,11 +159,7 @@
       flex-wrap: wrap;
     }
 
-    .plans-grid {
-      display: grid;
-      gap: 12px;
-      margin-top: 12px;
-    }
+    .plans-grid { display: grid; gap: 12px; margin-top: 12px; }
 
     .plan-item {
       border: 1px solid var(--border);
@@ -209,25 +168,11 @@
       padding: 14px;
     }
 
-    .plan-name {
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
+    .plan-name { font-weight: 700; margin-bottom: 4px; }
+    .plan-detail { color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
 
-    .plan-detail {
-      color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.45;
-    }
-
-    .section-view {
-      display: none;
-    }
-
-    .section-view.active {
-      display: grid;
-      gap: 16px;
-    }
+    .section-view { display: none; }
+    .section-view.active { display: grid; gap: 16px; }
 
     .bottom-nav {
       position: fixed;
@@ -253,10 +198,7 @@
       cursor: pointer;
     }
 
-    .nav-btn.active {
-      color: var(--accent);
-      background: rgba(37, 99, 235, 0.1);
-    }
+    .nav-btn.active { color: var(--accent); background: rgba(37, 99, 235, 0.1); }
 
     .toast {
       position: fixed;
@@ -274,9 +216,7 @@
       z-index: 30;
     }
 
-    .toast.show {
-      opacity: 1;
-    }
+    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
@@ -312,7 +252,13 @@
       </div>
 
       <div class="card">
-        <div class="miku-banner" role="img" aria-label="Imagen de Miku Nakano"></div>
+        <div class="miku-banner-wrap">
+          <img
+            class="miku-banner-img"
+            src="./b99283015d617570ad096745ab12cf08.jpg"
+            alt="Miku Nakano"
+          />
+        </div>
         <div class="banner-footer">
           <span>Vista previa del panel · En desarrollo</span>
           <span>Controlado por Amane</span>
@@ -324,12 +270,12 @@
         <h2>Elige tu plan</h2>
         <div class="plans-grid">
           <div class="plan-item">
-            <div class="plan-name">Prueba VIP gratuita · 2 meses</div>
-            <div class="plan-detail">Acceso sin tarjeta requerida durante la beta. Al cumplirse los 2 meses, el servicio se suspende automáticamente si no se renueva.</div>
+            <div class="plan-name">VIP · 2 meses gratis</div>
+            <div class="plan-detail">Acceso VIP gratuito por 2 meses sin tarjeta requerida. Al cumplirse los 2 meses, el servicio se suspende automáticamente si no se renueva.</div>
           </div>
           <div class="plan-item">
-            <div class="plan-name">Sesiones multiusuario</div>
-            <div class="plan-detail">Preparado para gestionar sesiones independientes, estado de cuenta y control de vencimiento desde el backend.</div>
+            <div class="plan-name">Plan Básico · 0 pesos</div>
+            <div class="plan-detail">Acceso inicial en 0 pesos durante la etapa de prueba para revisar el panel y preparar tu sesión.</div>
           </div>
         </div>
       </div>
@@ -403,34 +349,4 @@
     }
 
     const themeBtn = document.getElementById("themeBtn");
-    themeBtn.addEventListener("click", () => {
-      const html = document.documentElement;
-      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      html.setAttribute("data-theme", next);
-      showToast(next === "dark" ? "Tema oscuro activado" : "Tema claro activado");
-    });
-
-    const navButtons = document.querySelectorAll(".nav-btn");
-    const views = document.querySelectorAll(".section-view");
-
-    function openView(targetId) {
-      views.forEach((v) => v.classList.toggle("active", v.id === targetId));
-      navButtons.forEach((b) => b.classList.toggle("active", b.dataset.target === targetId));
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    navButtons.forEach((btn) => {
-      btn.addEventListener("click", () => openView(btn.dataset.target));
-    });
-
-    document.getElementById("linkBtn").addEventListener("click", () => openView("view-vincular"));
-    document.getElementById("commandsBtn").addEventListener("click", () => openView("view-comandos"));
-    document.getElementById("loginBtn").addEventListener("click", () => {
-      showToast("Inicio de sesión listo para conectar al backend");
-    });
-    document.getElementById("accountBtn").addEventListener("click", () => {
-      showToast("Modo invitado · Prueba VIP de 2 meses sin tarjeta");
-    });
-  </script>
-</body>
-</html>
+    themeBtn.addEventListener("click", ()
