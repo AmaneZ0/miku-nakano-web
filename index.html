@@ -82,36 +82,21 @@
 
     .logo-wrap {
       position: relative;
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 999px;
       overflow: hidden;
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, #ec4899, var(--accent));
-      border: 1.5px solid var(--pink-border);
+      background: #dbeafe;
+      border: 2px solid var(--pink-border);
       flex-shrink: 0;
     }
 
-    .logo-img {
+    .logo-svg {
       width: 100%;
       height: 100%;
-      object-fit: cover;
       display: block;
-    }
-
-    .logo-img.hidden {
-      display: none;
-    }
-
-    .logo-fallback {
-      color: #ffffff;
-      font-size: 0.8rem;
-      font-weight: 800;
-    }
-
-    .logo-fallback.hidden {
-      display: none;
     }
 
     .top-actions {
@@ -273,8 +258,9 @@
     }
 
     .url-input,
-    .idea-textarea {
-      width: 100%;
+    .idea-textarea,
+    .phone-input,
+    .code-select {
       padding: 10px 12px;
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -289,7 +275,46 @@
       min-width: 0;
     }
 
+    .phone-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .code-select {
+      width: 105px;
+    }
+
+    .phone-input {
+      flex: 1 1 190px;
+      min-width: 0;
+    }
+
+    .pair-result {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--pink-border);
+      background: var(--pink-bg);
+    }
+
+    .pair-result.show {
+      display: block;
+    }
+
+    .pair-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--pink-pill-text);
+      margin: 6px 0;
+    }
+
     .idea-textarea {
+      width: 100%;
       min-height: 92px;
       resize: vertical;
       margin-bottom: 10px;
@@ -314,16 +339,8 @@
       transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.12s ease;
     }
 
-    .plan-card--static {
-      cursor: default;
-    }
-
     .plan-card:active {
       transform: scale(0.99);
-    }
-
-    .plan-card--static:active {
-      transform: none;
     }
 
     .plan-card--vip {
@@ -365,6 +382,41 @@
       border-radius: 8px;
       background: var(--surface);
       border: 1px solid var(--border);
+      color: var(--pink-pill-text);
+    }
+
+    .cmd-drawer {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      gap: 8px;
+    }
+
+    .plan-card.open .cmd-drawer {
+      display: grid;
+    }
+
+    .cmd-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cmd-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .cmd-chip:hover {
+      border-color: var(--pink-border);
       color: var(--pink-pill-text);
     }
 
@@ -485,14 +537,19 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <div class="logo-wrap">
-        <img
-          id="brandLogoImg"
-          class="logo-img hidden"
-          src="./miku-logo.jpg"
-          alt="Logo Miku Nakano"
-        />
-        <span id="brandLogoFallback" class="logo-fallback">MN</span>
+      <div class="logo-wrap" title="Miku Nakano">
+        <svg class="logo-svg" viewBox="0 0 64 64" role="img" aria-label="Miku Nakano">
+          <rect width="64" height="64" fill="#dbeafe" />
+          <path d="M12 24 C12 10, 52 10, 52 24 L56 54 L42 54 L39 36 L25 36 L22 54 L8 54 Z" fill="#6d4c41" />
+          <circle cx="32" cy="30" r="15" fill="#fde2d2" />
+          <path d="M17 26 C19 14, 45 14, 47 26 C42 22, 36 22, 32 27 C28 22, 22 22, 17 26 Z" fill="#6d4c41" />
+          <circle cx="27" cy="31" r="2.2" fill="#1e3a8a" />
+          <circle cx="37" cy="31" r="2.2" fill="#1e3a8a" />
+          <path d="M29 37 Q32 39 35 37" stroke="#9d174d" stroke-width="1.8" fill="none" stroke-linecap="round" />
+          <rect x="11" y="21" width="7" height="16" rx="3.5" fill="#38bdf8" />
+          <rect x="46" y="21" width="7" height="16" rx="3.5" fill="#38bdf8" />
+          <path d="M14 21 Q32 8 50 21" stroke="#0284c7" stroke-width="3.5" fill="none" />
+        </svg>
       </div>
       <span>Miku Nakano</span>
     </div>
@@ -580,54 +637,110 @@
 
     <section class="section-view" id="view-vincular">
       <div class="card">
-        <span class="status-pill">Sesiones WhatsApp</span>
-        <h2>Vincular número</h2>
-        <p class="desc">Conecta tu sesión de WhatsApp al panel de Miku Nakano Bot para administrar comandos y estado de prueba.</p>
-        <div class="guest-box">
-          <div class="guest-title">Estado actual: Pendiente de backend</div>
-          <div class="guest-sub">La interfaz está lista para conectar el código QR o código de vinculación con tu servidor multiusuario.</div>
+        <span class="status-pill">Vincular por número</span>
+        <h2>Activar bot con número de teléfono</h2>
+        <p class="desc">Ingresa tu número con código de país para generar tu código de vinculación y activar Miku Nakano Bot en WhatsApp.</p>
+
+        <form id="pairForm">
+          <div class="phone-row">
+            <select id="countryCode" class="code-select" aria-label="Código de país">
+              <option value="+52">+52 MX</option>
+              <option value="+1">+1 US/CA</option>
+              <option value="+57">+57 CO</option>
+              <option value="+51">+51 PE</option>
+              <option value="+56">+56 CL</option>
+              <option value="+54">+54 AR</option>
+            </select>
+            <input
+              id="phoneInput"
+              class="phone-input"
+              type="tel"
+              placeholder="Ej. 6311234567"
+              aria-label="Número de teléfono"
+            />
+          </div>
+          <div class="action-row">
+            <button class="btn btn-primary" type="submit">Activar y generar código</button>
+          </div>
+        </form>
+
+        <div class="pair-result" id="pairResult">
+          <div class="guest-title" id="pairPhoneLabel">Número preparado</div>
+          <div class="pair-code" id="pairCodeValue">MIKU-8492</div>
+          <div class="guest-sub" style="margin-bottom:0;" id="pairStatusNote">
+            Código de prueba generado en el panel. Conecta tu servidor de WhatsApp para vincularlo en tiempo real.
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section-view" id="view-comandos">
       <div class="card">
-        <span class="status-pill">Catálogo</span>
+        <span class="status-pill">Catálogo interactivo</span>
         <h2>Comandos de Miku Nakano Bot</h2>
-        <p class="desc">Categorías base del bot para WhatsApp (puedes ajustar los prefijos o nombres exactos de tus módulos cuando quieras).</p>
+        <p class="desc">Toca cualquier sección para abrir sus comandos y toca un comando para copiarlo o probarlo.</p>
 
         <div class="plans-grid">
-          <div class="plan-card plan-card--static">
+          <button class="plan-card" type="button" data-accordion="true">
+            <div class="plan-head">
+              <span class="plan-title">Owner y Administración</span>
+              <span class="cmd-code">Toca para abrir</span>
+            </div>
+            <p class="desc" style="margin-top:4px;margin-bottom:0;">Control del bot, permisos, sesiones y administración por Amane.</p>
+            <div class="cmd-drawer">
+              <div class="cmd-chip-row">
+                <span class="cmd-chip" data-cmd="/owner">/owner</span>
+                <span class="cmd-chip" data-cmd="/admin">/admin</span>
+                <span class="cmd-chip" data-cmd="/estado">/estado</span>
+                <span class="cmd-chip" data-cmd="/vip">/vip</span>
+              </div>
+            </div>
+          </button>
+
+          <button class="plan-card" type="button" data-accordion="true">
             <div class="plan-head">
               <span class="plan-title">Inteligencia Artificial</span>
-              <span class="cmd-code">IA / Chat</span>
+              <span class="cmd-code">Toca para abrir</span>
             </div>
-            <p class="desc" style="margin-top:6px;margin-bottom:0;">Respuestas asistidas, resolución de dudas y generación de texto en chats privados o grupos.</p>
-          </div>
+            <p class="desc" style="margin-top:4px;margin-bottom:0;">Respuestas asistidas, consultas rápidas y chat con Miku.</p>
+            <div class="cmd-drawer">
+              <div class="cmd-chip-row">
+                <span class="cmd-chip" data-cmd="/ia">/ia</span>
+                <span class="cmd-chip" data-cmd="/miku">/miku</span>
+                <span class="cmd-chip" data-cmd="/resumen">/resumen</span>
+              </div>
+            </div>
+          </button>
 
-          <div class="plan-card plan-card--static">
+          <button class="plan-card" type="button" data-accordion="true">
             <div class="plan-head">
-              <span class="plan-title">Stickers y multimedia</span>
-              <span class="cmd-code">Sticker / Media</span>
+              <span class="plan-title">Stickers y Multimedia</span>
+              <span class="cmd-code">Toca para abrir</span>
             </div>
-            <p class="desc" style="margin-top:6px;margin-bottom:0;">Conversión de imágenes o videos cortos a stickers y manejo de contenido multimedia.</p>
-          </div>
+            <p class="desc" style="margin-top:4px;margin-bottom:0;">Creación de stickers y descarga/gestión multimedia.</p>
+            <div class="cmd-drawer">
+              <div class="cmd-chip-row">
+                <span class="cmd-chip" data-cmd="/s">/s</span>
+                <span class="cmd-chip" data-cmd="/sticker">/sticker</span>
+                <span class="cmd-chip" data-cmd="/play">/play</span>
+              </div>
+            </div>
+          </button>
 
-          <div class="plan-card plan-card--static">
+          <button class="plan-card" type="button" data-accordion="true">
             <div class="plan-head">
-              <span class="plan-title">Utilidades y herramientas</span>
-              <span class="cmd-code">Tools / Info</span>
+              <span class="plan-title">Utilidades y Grupos</span>
+              <span class="cmd-code">Toca para abrir</span>
             </div>
-            <p class="desc" style="margin-top:6px;margin-bottom:0;">Consultas rápidas, ayuda del panel y funciones de apoyo diario para los usuarios.</p>
-          </div>
-
-          <div class="plan-card plan-card--static">
-            <div class="plan-head">
-              <span class="plan-title">Administración y sesiones</span>
-              <span class="cmd-code">Panel / Sesión</span>
+            <p class="desc" style="margin-top:4px;margin-bottom:0;">Herramientas de apoyo, menú de ayuda y funciones para grupos.</p>
+            <div class="cmd-drawer">
+              <div class="cmd-chip-row">
+                <span class="cmd-chip" data-cmd="/menu">/menu</span>
+                <span class="cmd-chip" data-cmd="/help">/help</span>
+                <span class="cmd-chip" data-cmd="/ping">/ping</span>
+              </div>
             </div>
-            <p class="desc" style="margin-top:6px;margin-bottom:0;">Control de vinculación, estado de prueba de 2 meses y administración por Amane.</p>
-          </div>
+          </button>
         </div>
       </div>
     </section>
@@ -675,19 +788,6 @@
         toastTimer = setTimeout(function () {
           toastEl.classList.remove("show");
         }, 2200);
-      }
-
-      var brandLogoImg = document.getElementById("brandLogoImg");
-      var brandLogoFallback = document.getElementById("brandLogoFallback");
-      if (brandLogoImg && brandLogoFallback) {
-        brandLogoImg.onload = function () {
-          brandLogoImg.classList.remove("hidden");
-          brandLogoFallback.classList.add("hidden");
-        };
-        brandLogoImg.onerror = function () {
-          brandLogoImg.classList.add("hidden");
-          brandLogoFallback.classList.remove("hidden");
-        };
       }
 
       var themeBtn = document.getElementById("themeBtn");
@@ -750,6 +850,55 @@
             planStatus.textContent = "Plan seleccionado: " + selected;
           }
           showToast("Seleccionaste: " + selected);
+        });
+      });
+
+      var pairForm = document.getElementById("pairForm");
+      var countryCode = document.getElementById("countryCode");
+      var phoneInput = document.getElementById("phoneInput");
+      var pairResult = document.getElementById("pairResult");
+      var pairPhoneLabel = document.getElementById("pairPhoneLabel");
+      var pairCodeValue = document.getElementById("pairCodeValue");
+
+      if (pairForm && phoneInput && pairResult) {
+        pairForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var digits = phoneInput.value.replace(/\D/g, "");
+          if (digits.length < 7) {
+            showToast("Ingresa un número de teléfono válido");
+            return;
+          }
+          var prefix = countryCode ? countryCode.value : "+52";
+          var randomNum = Math.floor(1000 + Math.random() * 9000);
+          if (pairPhoneLabel) {
+            pairPhoneLabel.textContent = "Número listo para activar: " + prefix + " " + digits;
+          }
+          if (pairCodeValue) {
+            pairCodeValue.textContent = "MIKU-" + randomNum;
+          }
+          pairResult.classList.add("show");
+          showToast("Código de vinculación generado");
+        });
+      }
+
+      var accordionCards = document.querySelectorAll('.plan-card[data-accordion="true"]');
+      accordionCards.forEach(function (card) {
+        card.addEventListener("click", function (e) {
+          var chip = e.target.closest(".cmd-chip");
+          if (chip) {
+            e.stopPropagation();
+            var cmdText = chip.getAttribute("data-cmd") || chip.textContent;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(cmdText).catch(function () {});
+            }
+            showToast("Comando " + cmdText + " copiado");
+            return;
+          }
+          var isOpen = card.classList.toggle("open");
+          var badge = card.querySelector(".cmd-code");
+          if (badge) {
+            badge.textContent = isOpen ? "Ocultar" : "Toca para abrir";
+          }
         });
       });
 
